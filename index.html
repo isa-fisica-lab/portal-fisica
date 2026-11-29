@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prof. Isaías Azevedo | Física & Ciência | @isa_azevedomax</title>
-    <meta name="description" content="Portal de estudos e experimentos de Física, Astronomia e Matemática do Prof. Isaías Azevedo (@isa_azevedomax). Quizzes interativos, PDFs por série, foguetes e conquistas científicas.">
+    <meta name="description" content="Portal de estudos e experimentos de Física, Astronomia e Matemática do Prof. Isaías Azevedo (@isa_azevedomax). Quizzes interativos, aulas por série, livros, foguetes e conquistas científicas.">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -144,6 +144,7 @@
                 <a href="#inicio" data-nav="inicio" class="nav-link active hover:text-gold-400">Início</a>
                 <a href="#quizzes" data-nav="quizzes" class="nav-link hover:text-gold-400">Quizzes</a>
                 <a href="#aulas" data-nav="aulas" class="nav-link hover:text-gold-400">Aulas</a>
+                <a href="#livros" data-nav="livros" class="nav-link hover:text-gold-400">Livros</a>
                 <a href="#foguetes" data-nav="foguetes" class="nav-link hover:text-gold-400">Foguetes</a>
                 <a href="#conquistas" data-nav="conquistas" class="nav-link hover:text-gold-400">Conquistas</a>
                 <a href="#contato" data-nav="contato" class="nav-link hover:text-gold-400">Contato</a>
@@ -164,7 +165,7 @@
                         </h1>
 
                         <p class="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">
-                            Portal de estudos e experimentos de Física, Astronomia e Matemática para alunos do 1º, 2º e 3º ano e entusiastas da ciência.
+                            Portal de estudos e experimentos de Física, Astronomia, Física Moderna e Matemática para o 1º, 2º e 3º ano.
                         </p>
 
                         <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-3">
@@ -172,7 +173,7 @@
                                 Conheça e Aprenda
                             </a>
                             <a href="#aulas" class="inline-flex items-center justify-center px-5 py-3.5 rounded-full text-sm font-semibold text-gold-300 border border-gold-500/40 bg-obsidian-800/80 hover:border-gold-400 transition-colors">
-                                Materiais por Série
+                                Aulas por Série
                             </a>
                         </div>
                     </div>
@@ -246,7 +247,7 @@
         </section>
 
         <!-- =====================================================================
-             SEÇÃO 1: TRILHAS DE CONHECIMENTO (5 QUIZZES INTERATIVOS)
+             SEÇÃO 1: TRILHAS DE CONHECIMENTO (QUIZZES INTERATIVOS)
         ====================================================================== -->
         <section id="quizzes" class="py-12 sm:py-16 border-t border-white/10">
             <div class="max-w-5xl mx-auto px-4 sm:px-6">
@@ -255,7 +256,7 @@
                         Trilhas de Conhecimento
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-2">
-                        Alternativas embaralhadas a cada tentativa. Acerte tudo para liberar a chuva de confetes!
+                        Alternativas embaralhadas a cada tentativa. Acerte 100% das questões para ativar os confetes!
                     </p>
                 </div>
 
@@ -275,22 +276,22 @@
                         </button>
                     </article>
 
-                    <!-- Quiz 2: Astronomia & OBA -->
+                    <!-- Quiz 2: Astronomia — Astrofísica, Astronáutica & Navegação (OBA) -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
                             <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
-                                Astronomia &amp; OBA
+                                OBA • Astrofísica, Astronáutica &amp; Navegação
                             </span>
                             <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-6">
-                                Quiz Espacial: O Céu é o Limite!
+                                Trilha OBA: Estrelas, Órbitas e Orientação.
                             </h3>
                         </div>
-                        <button type="button" onclick="openQuizModal('astronomia')" class="btn-gold w-full py-2.5 px-5 text-sm">
+                        <button type="button" onclick="openQuizModal('oba')" class="btn-gold w-full py-2.5 px-5 text-sm">
                             Start
                         </button>
                     </article>
 
-                    <!-- Quiz 3: Matemática -->
+                    <!-- Quiz 3: Matemática Aplicada -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
                             <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
@@ -305,7 +306,37 @@
                         </button>
                     </article>
 
-                    <!-- Quiz 4 (Novo): Termodinâmica & Calor -->
+                    <!-- Quiz 4: Eletrostática & Eletrodinâmica (2º Ano) -->
+                    <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
+                        <div class="w-full">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
+                                2º Ano • Eletricidade
+                            </span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-6">
+                                Eletrostática e Circuitos Elétricos.
+                            </h3>
+                        </div>
+                        <button type="button" onclick="openQuizModal('eletricidade')" class="btn-gold w-full py-2.5 px-5 text-sm">
+                            Start
+                        </button>
+                    </article>
+
+                    <!-- Quiz 5: Física Moderna -->
+                    <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
+                        <div class="w-full">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
+                                Física Moderna
+                            </span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-6">
+                                Quanta, Fótons e Relatividade.
+                            </h3>
+                        </div>
+                        <button type="button" onclick="openQuizModal('moderna')" class="btn-gold w-full py-2.5 px-5 text-sm">
+                            Start
+                        </button>
+                    </article>
+
+                    <!-- Quiz 6: Termodinâmica & Calor -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
                             <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
@@ -319,36 +350,21 @@
                             Start
                         </button>
                     </article>
-
-                    <!-- Quiz 5 (Novo): Eletromagnetismo -->
-                    <article class="gold-card p-6 flex flex-col items-center text-center justify-between sm:col-span-2 lg:col-span-1">
-                        <div class="w-full">
-                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
-                                Eletromagnetismo
-                            </span>
-                            <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-6">
-                                Circuitos, Campos e Ondas.
-                            </h3>
-                        </div>
-                        <button type="button" onclick="openQuizModal('eletromagnetismo')" class="btn-gold w-full py-2.5 px-5 text-sm">
-                            Start
-                        </button>
-                    </article>
                 </div>
             </div>
         </section>
 
         <!-- =====================================================================
-             SEÇÃO 2: AULAS E MATERIAL DE APOIO POR SÉRIE (1º, 2º E 3º ANO)
+             SEÇÃO 2: AULAS & MATERIAL DE APOIO POR SÉRIE (1º, 2º E 3º ANO)
         ====================================================================== -->
         <section id="aulas" class="py-12 sm:py-16 border-t border-white/10">
             <div class="max-w-5xl mx-auto px-4 sm:px-6">
                 <div class="text-center mb-8">
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
-                        Aulas &amp; Material de Apoio
+                        Aulas &amp; Material por Série
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-2">
-                        Selecione a série ou a área de estudo para acessar roteiros, listas e materiais no Drive.
+                        Conteúdos organizados por série e área para acompanhar as aulas e olimpíadas.
                     </p>
 
                     <!-- Filtros por Série -->
@@ -376,7 +392,10 @@
                             Física
                         </button>
                         <button type="button" onclick="setAreaFilter('astronomia')" data-area="astronomia" class="area-pill px-3.5 py-1 rounded-full text-xs font-medium bg-obsidian-850 text-slate-400 border border-white/10 hover:border-gold-400/50 transition-all">
-                            Astronomia
+                            Astronomia &amp; OBA
+                        </button>
+                        <button type="button" onclick="setAreaFilter('moderna')" data-area="moderna" class="area-pill px-3.5 py-1 rounded-full text-xs font-medium bg-obsidian-850 text-slate-400 border border-white/10 hover:border-gold-400/50 transition-all">
+                            Física Moderna
                         </button>
                         <button type="button" onclick="setAreaFilter('matematica')" data-area="matematica" class="area-pill px-3.5 py-1 rounded-full text-xs font-medium bg-obsidian-850 text-slate-400 border border-white/10 hover:border-gold-400/50 transition-all">
                             Matemática
@@ -384,8 +403,26 @@
                     </div>
                 </div>
 
-                <!-- Grid Dinâmico de Materiais -->
+                <!-- Grid Dinâmico de Aulas / Materiais -->
                 <div id="materials-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SEÇÃO 2B: LIVROS INDICADOS & DISPONIBILIZADOS
+        ====================================================================== -->
+        <section id="livros" class="py-12 sm:py-16 border-t border-white/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-8 sm:mb-10">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                        Livros Indicados &amp; Materiais de Leitura
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl mx-auto">
+                        Recomendações de leitura para aprofundar em Física, Astronomia (OBA/MOBFOG), Física Moderna e olimpíadas, além de links para materiais abertos ou disponibilizados no Drive.
+                    </p>
+                </div>
+
+                <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
         </section>
 
@@ -551,7 +588,7 @@
 
     <script>
         /* ===================================================================
-           BANCO DE QUIZZES (5 TÓPICOS + EMBARALHAMENTO DE ALTERNATIVAS)
+           BANCO DE QUIZZES (6 TÓPICOS + EMBARALHAMENTO DE ALTERNATIVAS)
         =================================================================== */
         const QUIZZES = {
             fisica: {
@@ -590,37 +627,37 @@
                     }
                 ]
             },
-            astronomia: {
-                badge: 'Astronomia & OBA',
-                title: 'Quiz Espacial: O Céu é o Limite!',
+            oba: {
+                badge: 'OBA • Astrofísica, Astronáutica & Navegação',
+                title: 'Trilha OBA: Estrelas, Órbitas e Orientação',
                 questions: [
                     {
-                        q: 'O que estabelece a 2ª Lei de Kepler (Lei das Áreas) para um planeta em órbita?',
+                        q: '(Astrofísica) O que indica principalmente a cor de uma estrela na sequência principal (como azulada vs. avermelhada)?',
                         options: [
-                            'A linha entre o Sol e o planeta varre áreas iguais em tempos iguais',
-                            'Todos os planetas têm órbitas perfeitamente circulares',
-                            'A velocidade orbital é constante em qualquer ponto da elipse',
-                            'O período orbital independe do semi-eixo maior'
+                            'Sua temperatura superficial efetiva',
+                            'A distância exata até o centro da Via Láctea',
+                            'O número de planetas rochosos ao seu redor',
+                            'A presença de atmosfera rica em nitrogênio'
                         ],
                         correct: 0
                     },
                     {
-                        q: 'Por que a Estação Espacial Internacional (EEI) não cai na Terra mesmo estando sob gravidade?',
+                        q: '(Astronáutica) Para transferir uma sonda de uma órbita circular menor para outra maior ao redor do mesmo corpo, usa-se com frequência:',
                         options: [
-                            'Porque sua velocidade tangencial faz a trajetória curvar junto com a superfície da Terra',
-                            'Porque acima de 400 km a gravidade da Terra é zero',
-                            'Porque ela fica suspensa por campos magnéticos solares',
-                            'Porque o vácuo espacial anula o peso'
+                            'Uma órbita elíptica de transferência (como a transferência de Hohmann)',
+                            'Apenas a força de atrito do vácuo interplanetário',
+                            'Um movimento retilíneo uniforme sem aceleração',
+                            'A anulação da gravidade por blindagem metálica'
                         ],
                         correct: 0
                     },
                     {
-                        q: 'Qual fase da Lua ocorre quando a Lua está aproximadamente entre a Terra e o Sol (alinhamento aparente)?',
+                        q: '(Navegação) No hemisfério sul, qual constelação é referência clássica para localizar aproximadamente o polo sul celeste?',
                         options: [
-                            'Lua Nova',
-                            'Lua Cheia',
-                            'Quarto Minguante',
-                            'Lua Crescente Gibosa'
+                            'Cruzeiro do Sul (usando o eixo maior e as estrelas pointer)',
+                            'Ursa Maior alinhada com o equador terrestre',
+                            'Cassiopeia apontando para o zênite',
+                            'Órion indicando o norte magnético'
                         ],
                         correct: 0
                     }
@@ -662,6 +699,78 @@
                     }
                 ]
             },
+            eletricidade: {
+                badge: '2º Ano • Eletrostática & Eletrodinâmica',
+                title: 'Eletrostática e Circuitos Elétricos',
+                questions: [
+                    {
+                        q: 'Pela 1ª Lei de Ohm (U = R · i), se a tensão em um resistor ôhmico dobra mantendo a resistência constante, a corrente elétrica:',
+                        options: [
+                            'Dobra de valor',
+                            'Fica quatro vezes menor',
+                            'Não se altera',
+                            'Vira corrente alternada'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        q: 'Em um circuito em série com lâmpadas idênticas, o que acontece se uma lâmpada queimar e abrir o circuito?',
+                        options: [
+                            'Todas as outras apagam, pois a corrente é interrompida',
+                            'As demais brilham com o dobro da potência',
+                            'Apenas a lâmpada queimada apaga',
+                            'A resistência total do circuito cai a zero'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        q: 'Na eletrização por indução de um condutor neutro usando um bastão carregado, qual é o sinal da carga induzida no lado mais próximo ao bastão?',
+                        options: [
+                            'Sinal oposto ao da carga do bastão indutor',
+                            'Sempre positivo, qualquer que seja o bastão',
+                            'Igual ao da carga do bastão indutor',
+                            'Nula em toda a superfície do condutor'
+                        ],
+                        correct: 0
+                    }
+                ]
+            },
+            moderna: {
+                badge: 'Física Moderna',
+                title: 'Quanta, Fótons e Relatividade',
+                questions: [
+                    {
+                        q: 'No efeito fotoelétrico, de que grandeza depende diretamente a energia de cada fóton incidente?',
+                        options: [
+                            'Da frequência da radiação eletromagnética (E = h · f)',
+                            'Apenas da distância entre o observador e a fonte',
+                            'Da massa de repouso do elétron no vácuo',
+                            'Da temperatura ambiente do laboratório'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        q: 'Na Relatividade Geral, a gravidade é descrita geometricamente como:',
+                        options: [
+                            'A curvatura do espaço-tempo associada à distribuição de massa e energia',
+                            'Uma força instantânea à distância sem limite de velocidade',
+                            'Um campo magnético gerado apenas por estrelas',
+                            'A ausência de inércia em corpos celestes'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        q: 'Na dualidade onda-partícula da matéria (de Broglie), o comprimento de onda associado a uma partícula está ligado ao seu:',
+                        options: [
+                            'Momento linear (λ = h / p)',
+                            'Volume geométrico',
+                            'Carga elétrica total',
+                            'Número atômico'
+                        ],
+                        correct: 0
+                    }
+                ]
+            },
             termodinamica: {
                 badge: 'Termodinâmica',
                 title: 'Calor, Gases e Máquinas Térmicas',
@@ -697,107 +806,121 @@
                         correct: 0
                     }
                 ]
-            },
-            eletromagnetismo: {
-                badge: 'Eletromagnetismo',
-                title: 'Circuitos, Campos e Ondas',
-                questions: [
-                    {
-                        q: 'Pela 1ª Lei de Ohm (U = R · i), se a tensão em um resistor ôhmico dobra mantendo a resistência constante, a corrente elétrica:',
-                        options: [
-                            'Dobra de valor',
-                            'Fica quatro vezes menor',
-                            'Não se altera',
-                            'Vira corrente alternada'
-                        ],
-                        correct: 0
-                    },
-                    {
-                        q: 'Em um circuito em série com lâmpadas idênticas, o que acontece se uma lâmpada queimar e abrir o circuito?',
-                        options: [
-                            'Todas as outras apagam, pois a corrente é interrompida',
-                            'As demais brilham com o dobro da potência',
-                            'Apenas a lâmpada queimada apaga',
-                            'A resistência total do circuito cai a zero'
-                        ],
-                        correct: 0
-                    },
-                    {
-                        q: 'Qual fenômeno está na base do funcionamento de um transformador e de geradores elétricos?',
-                        options: [
-                            'Indução eletromagnética (variação de fluxo magnético)',
-                            'Reflexão total interna em fibras ópticas',
-                            'Efeito Doppler acústico',
-                            'Empuxo hidrostático'
-                        ],
-                        correct: 0
-                    }
-                ]
             }
         };
 
         /* ===================================================================
-           MATERIAIS POR SÉRIE (1º, 2º E 3º ANO) — PRONTO PARA SEUS LINKS DO DRIVE
+           AULAS E MATERIAIS POR SÉRIE (1º, 2º E 3º ANO)
         =================================================================== */
         const MATERIALS = [
             {
-                id: 'm1',
+                id: 'a1',
                 grade: '1ano',
                 gradeLabel: '1º Ano',
                 area: 'fisica',
                 areaLabel: 'Física',
                 title: 'Cinemática & Leis de Newton',
-                desc: 'Movimento uniforme, gráficos v×t, forças e dinâmica aplicada a lançamentos.',
+                desc: 'Movimentos, gráficos, inércia, dinâmica e lançamento de foguetes experimentais.',
                 url: 'https://drive.google.com/'
             },
             {
-                id: 'm2',
+                id: 'a2',
                 grade: '1ano',
                 gradeLabel: '1º Ano',
                 area: 'astronomia',
-                areaLabel: 'Astronomia',
-                title: 'Introdução à Astronomia & OBA',
-                desc: 'Movimentos da Terra, fases da Lua, estações do ano e questões comentadas.',
+                areaLabel: 'Astronomia & OBA',
+                title: 'Astronomia Básica & Navegação',
+                desc: 'Pontos cardeais, bússola, movimentos da Terra, fases da Lua e orientação celeste.',
                 url: 'https://drive.google.com/'
             },
             {
-                id: 'm3',
-                grade: '2ano',
-                gradeLabel: '2º Ano',
-                area: 'fisica',
-                areaLabel: 'Física',
-                title: 'Termologia, Gases & Ondulatória',
-                desc: 'Escalas termométricas, calorimetria, leis dos gases e ondas mecânicas.',
-                url: 'https://drive.google.com/'
-            },
-            {
-                id: 'm4',
-                grade: '2ano',
-                gradeLabel: '2º Ano',
+                id: 'a3',
+                grade: '1ano',
+                gradeLabel: '1º Ano',
                 area: 'matematica',
                 areaLabel: 'Matemática',
-                title: 'Funções, Trigonometria e Proporções',
-                desc: 'Ferramentas matemáticas essenciais para resolver problemas de Física no 2º ano.',
+                title: 'Grandezas, Proporções & Funções',
+                desc: 'Notação científica, conversão de unidades e leitura de gráficos para o 1º ano.',
                 url: 'https://drive.google.com/'
             },
             {
-                id: 'm5',
-                grade: '3ano',
-                gradeLabel: '3º Ano',
+                id: 'a4',
+                grade: '2ano',
+                gradeLabel: '2º Ano',
                 area: 'fisica',
                 areaLabel: 'Física',
-                title: 'Eletrostática, Eletrodinâmica & Magnetismo',
-                desc: 'Carga elétrica, Lei de Ohm, circuitos, campo magnético e indução.',
+                title: 'Eletrostática & Eletrodinâmica',
+                desc: 'Cargas elétricas, campo e potencial elétrico, Lei de Ohm, potência e circuitos.',
                 url: 'https://drive.google.com/'
             },
             {
-                id: 'm6',
+                id: 'a5',
+                grade: '2ano',
+                gradeLabel: '2º Ano',
+                area: 'fisica',
+                areaLabel: 'Física',
+                title: 'Termologia & Gases Ideais',
+                desc: 'Temperatura, calorimetria, mudanças de fase, transformações gasosas e leis da termodinâmica.',
+                url: 'https://drive.google.com/'
+            },
+            {
+                id: 'a6',
+                grade: '3ano',
+                gradeLabel: '3º Ano',
+                area: 'moderna',
+                areaLabel: 'Física Moderna',
+                title: 'Física Quântica & Relatividade',
+                desc: 'Quantização da energia, efeito fotoelétrico, modelos atômicos e dilatação temporal.',
+                url: 'https://drive.google.com/'
+            },
+            {
+                id: 'a7',
                 grade: '3ano',
                 gradeLabel: '3º Ano',
                 area: 'astronomia',
-                areaLabel: 'Astronomia',
-                title: 'Gravitação, Órbitas & Relatividade',
-                desc: 'Leis de Kepler, gravitação universal e introdução à dilatação temporal.',
+                areaLabel: 'Astronomia & OBA',
+                title: 'Astrofísica, Astronáutica & Gravitação',
+                desc: 'Leis de Kepler, mecânica orbital, ciclos estelares, foguetes e preparação para a OBA.',
+                url: 'https://drive.google.com/'
+            },
+            {
+                id: 'a8',
+                grade: '3ano',
+                gradeLabel: '3º Ano',
+                area: 'fisica',
+                areaLabel: 'Física',
+                title: 'Eletromagnetismo & Ondulatória',
+                desc: 'Campo magnético, força magnética, indução de Faraday, ondas e fenômenos ondulatórios.',
+                url: 'https://drive.google.com/'
+            }
+        ];
+
+        /* ===================================================================
+           LIVROS INDICADOS & DISPONIBILIZADOS
+        =================================================================== */
+        const BOOKS = [
+            {
+                tag: 'Astronomia & OBA',
+                title: 'Astronomia e Astrofísica',
+                author: 'Referência para OBA & Ensino Médio',
+                desc: 'Base sólida para estudo de sistemas planetários, estrelas, órbitas e provas da OBA.',
+                cta: 'Ver / Disponibilizar no Drive',
+                url: 'https://drive.google.com/'
+            },
+            {
+                tag: 'Física Moderna',
+                title: 'Introdução à Física Moderna',
+                author: 'Divulgação & Aprofundamento',
+                desc: 'Leitura indicada para compreender relatividade, quanta e estrutura da matéria sem perder o rigor conceitual.',
+                cta: 'Ver / Disponibilizar no Drive',
+                url: 'https://drive.google.com/'
+            },
+            {
+                tag: 'Foguetes & Experimentos',
+                title: 'Mecânica dos Foguetes & Experimentação',
+                author: 'Guia Prático • MOBFOG & Projetos',
+                desc: 'Estabilidade aerodinâmica, empuxo, trajetórias e montagem de projetos práticos com estudantes.',
+                cta: 'Ver / Disponibilizar no Drive',
                 url: 'https://drive.google.com/'
             }
         ];
@@ -865,6 +988,33 @@
                     <div class="mt-5 pt-3 border-t border-white/10">
                         <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2 px-4 text-xs inline-flex items-center justify-center">
                             Abrir Material (Drive)
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderBooks() {
+            const grid = document.getElementById('books-grid');
+            grid.innerHTML = BOOKS.map(book => `
+                <article class="gold-card p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
+                            ${book.tag}
+                        </span>
+                        <h3 class="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                            ${book.title}
+                        </h3>
+                        <p class="text-xs font-medium text-gold-300/90 mt-1">
+                            ${book.author}
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
+                            ${book.desc}
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/10">
+                        <a href="${book.url}" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2 px-4 text-xs inline-flex items-center justify-center">
+                            ${book.cta}
                         </a>
                     </div>
                 </article>
@@ -1082,7 +1232,7 @@
         }
 
         /* ===================================================================
-           UTILITÁRIOS (TOAST & COPIAR LINK)
+           UTILITÁRIOS
         =================================================================== */
         function showToast(message) {
             const container = document.getElementById('toast-container');
@@ -1102,8 +1252,8 @@
             }
         }
 
-        // Inicializa os materiais na carga da página
         renderMaterials();
+        renderBooks();
     </script>
 </body>
 </html>
