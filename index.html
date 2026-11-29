@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prof. Isaías Azevedo | Física & Ciência | @isa_azevedomax</title>
-    <meta name="description" content="Portal de estudos e experimentos de Física, Astronomia e Matemática do Prof. Isaías Azevedo (@isa_azevedomax). Quizzes interativos, PDFs, foguetes e conquistas científicas.">
+    <meta name="description" content="Portal de estudos e experimentos de Física, Astronomia e Matemática do Prof. Isaías Azevedo (@isa_azevedomax). Quizzes interativos, PDFs por série, foguetes e conquistas científicas.">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,6 +13,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Confetes leves ao gabaritar -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -43,7 +46,6 @@
     </script>
 
     <style>
-        /* Fundo escuro profundo com brilho sutil espacial */
         body {
             background-color: #0a0d12;
             color: #f3f4f6;
@@ -54,7 +56,6 @@
             background-size: 100% 100%, 100% 100%, 40px 40px;
         }
 
-        /* Cartão padrão da identidade visual: fundo escuro + borda dourada fina */
         .gold-card {
             background-color: #121721;
             border: 1px solid rgba(212, 175, 90, 0.45);
@@ -68,7 +69,6 @@
             box-shadow: 0 12px 28px -10px rgba(212, 175, 90, 0.18);
         }
 
-        /* Botão dourado metálico */
         .btn-gold {
             background: linear-gradient(180deg, #e2be68 0%, #cfa84e 100%);
             color: #0a0d12;
@@ -86,7 +86,6 @@
             transform: scale(0.98);
         }
 
-        /* Sublinhado dourado ativo na navegação */
         .nav-link {
             position: relative;
             padding-bottom: 6px;
@@ -108,7 +107,6 @@
             border-radius: 999px;
         }
 
-        /* Animação suave de entrada de modal */
         @keyframes modalPop {
             from { opacity: 0; transform: scale(0.96) translateY(8px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
@@ -120,7 +118,7 @@
 </head>
 <body class="antialiased selection:bg-gold-500 selection:text-obsidian-950">
 
-    <!-- Notificação Toast Customizada (substitui alert) -->
+    <!-- Notificação Toast -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- =====================================================================
@@ -128,9 +126,7 @@
     ====================================================================== -->
     <header class="sticky top-0 z-40 bg-obsidian-900/95 backdrop-blur-md border-b border-gold-500/25">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-3 flex flex-col items-center text-center">
-            <!-- Linha 1: Avatar Circular + Título Institucional -->
             <a href="#inicio" class="inline-flex flex-wrap items-center justify-center gap-3 group">
-                <!-- Emblema Circular Dourado -->
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-obsidian-800 border-2 border-gold-500 flex items-center justify-center shadow-md shadow-gold-500/15 shrink-0 group-hover:scale-105 transition-transform">
                     <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
@@ -144,7 +140,6 @@
                 </span>
             </a>
 
-            <!-- Linha 2: Links Horizontais Centralizados -->
             <nav aria-label="Navegação principal" class="mt-3 pt-2.5 border-t border-white/10 w-full flex flex-wrap items-center justify-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium text-slate-300">
                 <a href="#inicio" data-nav="inicio" class="nav-link active hover:text-gold-400">Início</a>
                 <a href="#quizzes" data-nav="quizzes" class="nav-link hover:text-gold-400">Quizzes</a>
@@ -158,33 +153,33 @@
 
     <main>
         <!-- =====================================================================
-             HERO SECTION (2 COLUNAS NO DESKTOP, EMPILHADO NO MOBILE)
+             HERO SECTION
         ====================================================================== -->
         <section id="inicio" class="py-12 sm:py-16 md:py-20">
             <div class="max-w-5xl mx-auto px-4 sm:px-6">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
-                    <!-- Coluna Esquerda: Título, Subtítulo e Botão Dourado -->
                     <div class="md:col-span-7 text-center md:text-left space-y-5">
                         <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
                             Transformando Conceitos em Descobertas Reais.
                         </h1>
 
                         <p class="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto md:mx-0">
-                            Portal de estudos e experimentos de Física, Astronomia e Matemática para alunos e entusiastas.
+                            Portal de estudos e experimentos de Física, Astronomia e Matemática para alunos do 1º, 2º e 3º ano e entusiastas da ciência.
                         </p>
 
-                        <div class="pt-1">
+                        <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-3">
                             <a href="#quizzes" class="btn-gold inline-flex items-center justify-center px-7 py-3.5 text-sm sm:text-base shadow-lg">
                                 Conheça e Aprenda
+                            </a>
+                            <a href="#aulas" class="inline-flex items-center justify-center px-5 py-3.5 rounded-full text-sm font-semibold text-gold-300 border border-gold-500/40 bg-obsidian-800/80 hover:border-gold-400 transition-colors">
+                                Materiais por Série
                             </a>
                         </div>
                     </div>
 
-                    <!-- Coluna Direita: Emblema Circular Espacial com Foguete e Galáxia Espiral -->
                     <div class="md:col-span-5 flex justify-center">
                         <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-1.5 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 shadow-2xl shadow-gold-500/20">
                             <div class="w-full h-full rounded-full bg-obsidian-950 overflow-hidden relative flex items-center justify-center border border-obsidian-900">
-                                <!-- Ilustração SVG Espacial Detalhada (Galáxia Espiral + Estrelas + Foguete Diagonal) -->
                                 <svg viewBox="0 0 260 260" class="w-full h-full" role="img" aria-label="Emblema espacial com foguete cruzando uma galáxia espiral">
                                     <defs>
                                         <radialGradient id="spaceBg" cx="50%" cy="50%" r="55%">
@@ -210,10 +205,7 @@
                                         </linearGradient>
                                     </defs>
 
-                                    <!-- Fundo do cosmos -->
                                     <rect width="260" height="260" fill="url(#spaceBg)"/>
-
-                                    <!-- Estrelas de fundo -->
                                     <circle cx="38" cy="54" r="1.4" fill="#ffffff" opacity="0.8"/>
                                     <circle cx="72" cy="34" r="1" fill="#e2be68" opacity="0.9"/>
                                     <circle cx="205" cy="48" r="1.6" fill="#ffffff" opacity="0.75"/>
@@ -223,7 +215,6 @@
                                     <circle cx="118" cy="224" r="1.1" fill="#e2be68" opacity="0.75"/>
                                     <circle cx="155" cy="32" r="1.2" fill="#38bdf8" opacity="0.8"/>
 
-                                    <!-- Galáxia Espiral Inclinada -->
                                     <g transform="translate(122, 126) rotate(-24)">
                                         <ellipse cx="0" cy="0" rx="82" ry="34" fill="url(#galaxyCore)"/>
                                         <ellipse cx="0" cy="0" rx="68" ry="26" fill="none" stroke="#e2be68" stroke-width="1.3" stroke-dasharray="14 8" opacity="0.55"/>
@@ -231,28 +222,18 @@
                                         <ellipse cx="0" cy="0" rx="28" ry="10" fill="none" stroke="#fef08a" stroke-width="1.5" opacity="0.75"/>
                                     </g>
 
-                                    <!-- Pequeno Planeta com Anel -->
                                     <g transform="translate(198, 162)">
                                         <circle cx="0" cy="0" r="11" fill="#334155" stroke="#e2be68" stroke-width="1"/>
                                         <ellipse cx="0" cy="0" rx="19" ry="5" fill="none" stroke="#e2be68" stroke-width="1.2" transform="rotate(-20)"/>
                                     </g>
 
-                                    <!-- Propulsão / Rastro Luminoso do Foguete -->
                                     <g transform="translate(132, 128) rotate(38)">
                                         <path d="M-8 34 L0 88 L8 34 Z" fill="url(#flameGrad)"/>
                                         <path d="M-4 34 L0 64 L4 34 Z" fill="#ffffff" opacity="0.9"/>
-
-                                        <!-- Aletas Laterais -->
                                         <path d="M-12 16 L-24 32 L-10 30 Z" fill="#d4af5a"/>
                                         <path d="M12 16 L24 32 L10 30 Z" fill="#b89342"/>
-
-                                        <!-- Fuselagem do Foguete -->
                                         <path d="M0 -42 C12 -24 14 4 12 32 L-12 32 C-14 4 -12 -24 0 -42 Z" fill="url(#rocketBody)" stroke="#1e293b" stroke-width="1"/>
-
-                                        <!-- Ogiva Dourada -->
                                         <path d="M0 -42 C6 -33 9 -25 10 -18 L-10 -18 C-9 -25 -6 -33 0 -42 Z" fill="#d4af5a"/>
-
-                                        <!-- Janela / Escotilha -->
                                         <circle cx="0" cy="-2" r="6.5" fill="#0f172a" stroke="#d4af5a" stroke-width="2"/>
                                         <circle cx="-1.8" cy="-3.8" r="2" fill="#7dd3fc" opacity="0.85"/>
                                     </g>
@@ -265,25 +246,26 @@
         </section>
 
         <!-- =====================================================================
-             SEÇÃO 1: TRILHAS DE CONHECIMENTO (3 CARDS LADO A LADO)
+             SEÇÃO 1: TRILHAS DE CONHECIMENTO (5 QUIZZES INTERATIVOS)
         ====================================================================== -->
         <section id="quizzes" class="py-12 sm:py-16 border-t border-white/10">
             <div class="max-w-5xl mx-auto px-4 sm:px-6">
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white text-center mb-8 sm:mb-10">
-                    Trilhas de Conhecimento
-                </h2>
+                <div class="text-center mb-8 sm:mb-10">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                        Trilhas de Conhecimento
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2">
+                        Alternativas embaralhadas a cada tentativa. Acerte tudo para liberar a chuva de confetes!
+                    </p>
+                </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-                    <!-- Card 1: Física & Foguetes -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                    <!-- Quiz 1: Física & Foguetes -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
-                            <div class="inline-flex items-center justify-center gap-2 text-xs font-semibold text-slate-300 mb-3">
-                                <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-                                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-                                </svg>
-                                <span>Física &amp; Foguetes</span>
-                            </div>
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
+                                Física &amp; Foguetes
+                            </span>
                             <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-6">
                                 Desafio de Lançamento de Foguetes.
                             </h3>
@@ -293,19 +275,12 @@
                         </button>
                     </article>
 
-                    <!-- Card 2: Astronomia & OBA -->
+                    <!-- Quiz 2: Astronomia & OBA -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
-                            <div class="inline-flex items-center justify-center gap-2 text-xs font-semibold text-slate-300 mb-3">
-                                <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="7"/>
-                                    <path d="M2 12h3"/>
-                                    <path d="M19 12h3"/>
-                                    <path d="M4.93 19.07 7.05 16.95"/>
-                                    <path d="M16.95 7.05 19.07 4.93"/>
-                                </svg>
-                                <span>Astronomia &amp; OBA</span>
-                            </div>
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
+                                Astronomia &amp; OBA
+                            </span>
                             <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-6">
                                 Quiz Espacial: O Céu é o Limite!
                             </h3>
@@ -315,15 +290,12 @@
                         </button>
                     </article>
 
-                    <!-- Card 3: Matemática -->
+                    <!-- Quiz 3: Matemática -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
-                            <div class="inline-flex items-center justify-center gap-2 text-xs font-semibold text-slate-300 mb-3">
-                                <svg class="w-4 h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M18 7V4H6l6 8-6 8h12v-3"/>
-                                </svg>
-                                <span>Matemática</span>
-                            </div>
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
+                                Matemática
+                            </span>
                             <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-6">
                                 Raciocínio Lógico em Física.
                             </h3>
@@ -332,44 +304,93 @@
                             Start
                         </button>
                     </article>
+
+                    <!-- Quiz 4 (Novo): Termodinâmica & Calor -->
+                    <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
+                        <div class="w-full">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
+                                Termodinâmica
+                            </span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-6">
+                                Calor, Gases e Máquinas Térmicas.
+                            </h3>
+                        </div>
+                        <button type="button" onclick="openQuizModal('termodinamica')" class="btn-gold w-full py-2.5 px-5 text-sm">
+                            Start
+                        </button>
+                    </article>
+
+                    <!-- Quiz 5 (Novo): Eletromagnetismo -->
+                    <article class="gold-card p-6 flex flex-col items-center text-center justify-between sm:col-span-2 lg:col-span-1">
+                        <div class="w-full">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
+                                Eletromagnetismo
+                            </span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-snug mb-6">
+                                Circuitos, Campos e Ondas.
+                            </h3>
+                        </div>
+                        <button type="button" onclick="openQuizModal('eletromagnetismo')" class="btn-gold w-full py-2.5 px-5 text-sm">
+                            Start
+                        </button>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- =====================================================================
-             SEÇÃO 2: MATERIAL DE APOIO (FILTROS + 4 CARDS DE PDF)
+             SEÇÃO 2: AULAS E MATERIAL DE APOIO POR SÉRIE (1º, 2º E 3º ANO)
         ====================================================================== -->
         <section id="aulas" class="py-12 sm:py-16 border-t border-white/10">
             <div class="max-w-5xl mx-auto px-4 sm:px-6">
                 <div class="text-center mb-8">
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
-                        Material de Apoio
+                        Aulas &amp; Material de Apoio
                     </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2">
+                        Selecione a série ou a área de estudo para acessar roteiros, listas e materiais no Drive.
+                    </p>
 
-                    <!-- Pílulas de Filtro -->
-                    <div id="material-filters" class="mt-5 flex flex-wrap items-center justify-center gap-2">
-                        <button type="button" onclick="filterMaterials('todos')" data-filter="todos" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold bg-gold-500 text-obsidian-950 transition-all">
-                            Todos
+                    <!-- Filtros por Série -->
+                    <div id="grade-filters" class="mt-5 flex flex-wrap items-center justify-center gap-2">
+                        <button type="button" onclick="setGradeFilter('todas')" data-grade="todas" class="grade-pill px-4 py-1.5 rounded-full text-xs font-bold bg-gold-500 text-obsidian-950 transition-all">
+                            Todas as Séries
                         </button>
-                        <button type="button" onclick="filterMaterials('fisica')" data-filter="fisica" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-obsidian-800 text-slate-300 border border-gold-500/35 hover:border-gold-400 transition-all">
+                        <button type="button" onclick="setGradeFilter('1ano')" data-grade="1ano" class="grade-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-obsidian-800 text-slate-300 border border-gold-500/35 hover:border-gold-400 transition-all">
+                            1º Ano
+                        </button>
+                        <button type="button" onclick="setGradeFilter('2ano')" data-grade="2ano" class="grade-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-obsidian-800 text-slate-300 border border-gold-500/35 hover:border-gold-400 transition-all">
+                            2º Ano
+                        </button>
+                        <button type="button" onclick="setGradeFilter('3ano')" data-grade="3ano" class="grade-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-obsidian-800 text-slate-300 border border-gold-500/35 hover:border-gold-400 transition-all">
+                            3º Ano
+                        </button>
+                    </div>
+
+                    <!-- Filtros por Área -->
+                    <div id="material-filters" class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                        <button type="button" onclick="setAreaFilter('todos')" data-area="todos" class="area-pill px-3.5 py-1 rounded-full text-xs font-bold bg-gold-400/20 text-gold-300 border border-gold-400/60 transition-all">
+                            Todas as Áreas
+                        </button>
+                        <button type="button" onclick="setAreaFilter('fisica')" data-area="fisica" class="area-pill px-3.5 py-1 rounded-full text-xs font-medium bg-obsidian-850 text-slate-400 border border-white/10 hover:border-gold-400/50 transition-all">
                             Física
                         </button>
-                        <button type="button" onclick="filterMaterials('astronomia')" data-filter="astronomia" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-obsidian-800 text-slate-300 border border-gold-500/35 hover:border-gold-400 transition-all">
+                        <button type="button" onclick="setAreaFilter('astronomia')" data-area="astronomia" class="area-pill px-3.5 py-1 rounded-full text-xs font-medium bg-obsidian-850 text-slate-400 border border-white/10 hover:border-gold-400/50 transition-all">
                             Astronomia
                         </button>
-                        <button type="button" onclick="filterMaterials('matematica')" data-filter="matematica" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-obsidian-800 text-slate-300 border border-gold-500/35 hover:border-gold-400 transition-all">
+                        <button type="button" onclick="setAreaFilter('matematica')" data-area="matematica" class="area-pill px-3.5 py-1 rounded-full text-xs font-medium bg-obsidian-850 text-slate-400 border border-white/10 hover:border-gold-400/50 transition-all">
                             Matemática
                         </button>
                     </div>
                 </div>
 
-                <!-- Grid de 4 Cards de PDF -->
-                <div id="materials-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                <!-- Grid Dinâmico de Materiais -->
+                <div id="materials-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
         </section>
 
         <!-- =====================================================================
-             SEÇÃO 3: PROJETOS E CONQUISTAS (2 CARDS HORIZONTAIS LADO A LADO)
+             SEÇÃO 3: PROJETOS E CONQUISTAS
         ====================================================================== -->
         <section id="foguetes" class="py-12 sm:py-16 border-t border-white/10">
             <div id="conquistas" class="max-w-5xl mx-auto px-4 sm:px-6">
@@ -380,7 +401,6 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Card 1: Lançamentos Experimentais & MOBFOG -->
                     <article class="gold-card p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
-                        <!-- Ilustração de Lançamento de Foguete -->
                         <div class="w-full sm:w-40 h-32 rounded-xl overflow-hidden border border-gold-500/35 bg-obsidian-950 shrink-0 relative">
                             <svg viewBox="0 0 180 140" class="w-full h-full" role="img" aria-label="Ilustração de lançamento de foguete experimental">
                                 <defs>
@@ -400,19 +420,13 @@
                                 <circle cx="30" cy="24" r="1.2" fill="#ffffff" opacity="0.8"/>
                                 <circle cx="145" cy="28" r="1.3" fill="#e2be68" opacity="0.9"/>
                                 <circle cx="120" cy="18" r="1" fill="#ffffff" opacity="0.7"/>
-
-                                <!-- Nuvem de fumaça e propulsão -->
                                 <ellipse cx="90" cy="112" rx="64" ry="26" fill="url(#exhaustGlow)"/>
                                 <circle cx="62" cy="122" r="16" fill="#cbd5e1" opacity="0.55"/>
                                 <circle cx="118" cy="122" r="18" fill="#cbd5e1" opacity="0.5"/>
                                 <circle cx="90" cy="126" r="20" fill="#f8fafc" opacity="0.75"/>
-
-                                <!-- Torre de lançamento -->
                                 <rect x="64" y="46" width="4" height="72" fill="#94a3b8" opacity="0.65"/>
                                 <line x1="68" y1="62" x2="82" y2="62" stroke="#94a3b8" stroke-width="1.5"/>
                                 <line x1="68" y1="84" x2="82" y2="84" stroke="#94a3b8" stroke-width="1.5"/>
-
-                                <!-- Foguete decolando -->
                                 <g transform="translate(90, 56)">
                                     <path d="M-4 28 L0 64 L4 28 Z" fill="#fef08a"/>
                                     <path d="M-8 14 L-15 26 L-7 25 Z" fill="#d4af5a"/>
@@ -423,20 +437,18 @@
                             </svg>
                         </div>
 
-                        <!-- Texto Descritivo -->
                         <div class="text-center sm:text-left space-y-2">
                             <h3 class="font-display text-lg font-bold text-white leading-snug">
                                 Lançamentos Experimentais &amp; MOBFOG
                             </h3>
                             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                Foguetes de garrafa PET, propulsão a ar e água, aerodinâmica e testes de campo com estudantes.
+                                Foguetes de garrafa PET, propulsão a ar e água, ogivas e aletas impressas em 3D e testes de campo com estudantes.
                             </p>
                         </div>
                     </article>
 
                     <!-- Card 2: Medalhas na URE — 03/12 (SP.ACE & OBA) -->
                     <article class="gold-card p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
-                        <!-- Escudo Customizado Dourado e Azul-Marinho "SP.ACE" -->
                         <div class="w-32 h-32 flex items-center justify-center shrink-0">
                             <svg viewBox="0 0 140 150" class="w-full h-full drop-shadow-lg" role="img" aria-label="Brasão SP.ACE com foguete e estrelas">
                                 <defs>
@@ -451,17 +463,12 @@
                                     </linearGradient>
                                 </defs>
 
-                                <!-- Contorno Externo do Escudo -->
                                 <path d="M70 8 L124 28 V74 C124 109 99 132 70 144 C41 132 16 109 16 74 V28 Z" fill="url(#shieldGold)"/>
-                                <!-- Interior Azul-Marinho -->
                                 <path d="M70 14 L118 32 V73 C118 104 96 125 70 137 C44 125 22 104 22 73 V32 Z" fill="url(#shieldNavy)"/>
-
-                                <!-- Estrelas superiores -->
                                 <circle cx="48" cy="36" r="1.8" fill="#e2be68"/>
                                 <circle cx="92" cy="36" r="1.8" fill="#e2be68"/>
                                 <circle cx="70" cy="26" r="2.2" fill="#f3dc99"/>
 
-                                <!-- Foguete estilizado no topo do brasão -->
                                 <g transform="translate(70, 52) rotate(32)">
                                     <path d="M0 -18 C5 -10 6 2 5 14 L-5 14 C-6 2 -5 -10 0 -18 Z" fill="#f8fafc"/>
                                     <path d="M0 -18 C3 -13 4 -9 4.5 -6 L-4.5 -6 C-4 -9 -3 -13 0 -18 Z" fill="#d4af5a"/>
@@ -469,26 +476,23 @@
                                     <path d="M5 7 L10 15 L4 14 Z" fill="#d4af5a"/>
                                 </g>
 
-                                <!-- Faixa Dourada Central com Texto SP.ACE -->
                                 <rect x="24" y="73" width="92" height="24" rx="4" fill="url(#shieldGold)"/>
                                 <text x="70" y="90" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" fill="#0a0d12" letter-spacing="1">
                                     SP.ACE
                                 </text>
 
-                                <!-- Detalhe inferior -->
                                 <text x="70" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="9" fill="#e2be68" letter-spacing="1.5">
                                     OBA • URE
                                 </text>
                             </svg>
                         </div>
 
-                        <!-- Texto Descritivo -->
                         <div class="text-center sm:text-left space-y-2">
                             <h3 class="font-display text-lg font-bold text-white leading-snug">
                                 Medalhas na URE — 03/12
                             </h3>
                             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                Reconhecimento na SP.ACE e OBA: ciência aplicada transformando a escola pública.
+                                Reconhecimento na SP.ACE (Medalha Polaris) e OBA: ciência aplicada transformando a escola pública.
                             </p>
                         </div>
                     </article>
@@ -498,7 +502,7 @@
     </main>
 
     <!-- =====================================================================
-         RODAPÉ / CONTATO MINIMALISTA
+         RODAPÉ / CONTATO
     ====================================================================== -->
     <footer id="contato" class="border-t border-gold-500/30 bg-obsidian-950/90 py-10 mt-6">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-5">
@@ -511,467 +515,407 @@
                 </p>
             </div>
 
-            <!-- Ações Rápidas de Contato -->
             <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="https://instagram.com/isa_azevedomax" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm">
+                <a href="https://www.instagram.com/isa_azevedomax/" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm">
                     <span>Instagram @isa_azevedomax</span>
                 </a>
-                <a href="#aulas" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-800 text-slate-200 border border-gold-500/40 hover:border-gold-400 transition-colors">
-                    <span>Materiais &amp; PDFs</span>
-                </a>
-                <button type="button" onclick="copyContactInfo()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-800 text-gold-400 border border-gold-500/40 hover:border-gold-400 transition-colors">
-                    <span>Copiar Contato / Link</span>
+                <button type="button" onclick="copyPortalLink()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-gold-300 border border-gold-500/40 bg-obsidian-800 hover:border-gold-400 transition-colors">
+                    <span>Copiar link do portal</span>
                 </button>
             </div>
 
-            <p class="text-[11px] text-slate-500 pt-2">
-                © 2026 Prof. Isaías Azevedo (@isa_azevedomax). Todos os direitos reservados.
+            <p class="text-[11px] text-slate-500">
+                isa-fisica-lab.github.io/portal-fisico • Ensino Médio &amp; Divulgação Científica
             </p>
         </div>
     </footer>
 
     <!-- =====================================================================
-         MODAL INTERATIVO DO QUIZ (5 QUESTÕES COM FEEDBACK E PLACAR)
+         MODAL INTERATIVO DO QUIZ
     ====================================================================== -->
-    <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/85 backdrop-blur-sm">
-        <div class="gold-card animate-modal max-w-xl w-full p-6 sm:p-7 relative shadow-2xl">
-            <button type="button" onclick="closeQuizModal()" aria-label="Fechar quiz" class="absolute top-4 right-4 p-2 rounded-full bg-obsidian-900 text-slate-300 hover:text-gold-400 border border-gold-500/30">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M18 6 6 18M6 6l12 12"/>
-                </svg>
-            </button>
-
-            <!-- Cabeçalho do Modal Quiz -->
-            <div class="pr-8 mb-4">
-                <span id="quiz-modal-category" class="text-xs font-bold uppercase tracking-wider text-gold-400">Trilha</span>
-                <h3 id="quiz-modal-title" class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">Título do Quiz</h3>
-            </div>
-
-            <!-- Barra de Progresso e Placar ao Vivo -->
-            <div id="quiz-progress-wrapper" class="mb-5">
-                <div class="flex items-center justify-between text-xs text-slate-300 mb-1.5">
-                    <span id="quiz-step-label">Questão 1 de 5</span>
-                    <span class="text-gold-400 font-bold">Pontos: <span id="quiz-live-score">0</span>/5</span>
-                </div>
-                <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden border border-white/10">
-                    <div id="quiz-progress-fill" class="h-full bg-gold-500 transition-all duration-300" style="width: 20%;"></div>
-                </div>
-            </div>
-
-            <!-- Corpo da Pergunta -->
-            <div id="quiz-body">
-                <p id="quiz-question-text" class="text-sm sm:text-base font-semibold text-white leading-relaxed mb-4"></p>
-                <div id="quiz-options-container" class="space-y-2.5"></div>
-
-                <!-- Explicação Imediata -->
-                <div id="quiz-feedback-box" class="hidden mt-4 p-3.5 rounded-xl border text-xs sm:text-sm leading-relaxed">
-                    <p id="quiz-feedback-heading" class="font-bold mb-1"></p>
-                    <p id="quiz-feedback-text" class="text-slate-200"></p>
-                </div>
-
-                <div class="mt-5 flex justify-end">
-                    <button type="button" id="quiz-next-button" onclick="handleNextQuestion()" class="hidden btn-gold px-6 py-2.5 text-xs sm:text-sm">
-                        Próxima Questão
-                    </button>
-                </div>
-            </div>
-
-            <!-- Resultado Final -->
-            <div id="quiz-summary-view" class="hidden text-center py-4 space-y-4">
-                <div class="w-16 h-16 rounded-full bg-gold-500/15 border border-gold-400 flex items-center justify-center mx-auto text-gold-400 font-display font-extrabold text-xl">
-                    <span id="quiz-final-ratio">5/5</span>
-                </div>
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="animate-modal w-full max-w-xl bg-obsidian-800 border border-gold-500/60 rounded-2xl p-6 sm:p-7 shadow-2xl relative">
+            <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
                 <div>
-                    <h4 class="font-display text-xl font-bold text-white">Trilha Concluída!</h4>
-                    <p id="quiz-final-feedback" class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-md mx-auto"></p>
+                    <span id="quiz-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-400"></span>
+                    <h3 id="quiz-title" class="font-display text-xl font-bold text-white mt-0.5"></h3>
                 </div>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
-                    <button type="button" onclick="restartCurrentQuiz()" class="btn-gold w-full sm:w-auto px-5 py-2.5 text-xs sm:text-sm">
-                        Refazer Quiz
-                    </button>
-                    <button type="button" onclick="copyQuizResult()" class="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-800 text-gold-400 border border-gold-500/40 hover:border-gold-400">
-                        Copiar Resultado
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         MODAL DE PRÉ-VISUALIZAÇÃO E DOWNLOAD DE PDF (GOOGLE DRIVE)
-    ====================================================================== -->
-    <div id="pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/85 backdrop-blur-sm">
-        <div class="gold-card animate-modal max-w-md w-full p-6 relative shadow-2xl">
-            <button type="button" onclick="closePdfModal()" aria-label="Fechar janela de PDF" class="absolute top-4 right-4 p-2 rounded-full bg-obsidian-900 text-slate-300 hover:text-gold-400 border border-gold-500/30">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M18 6 6 18M6 6l12 12"/>
-                </svg>
-            </button>
-
-            <span id="pdf-modal-tag" class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold mb-2">
-                Material em PDF
-            </span>
-            <h3 id="pdf-modal-title" class="font-display text-xl font-bold text-white pr-6"></h3>
-            <p id="pdf-modal-desc" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed"></p>
-
-            <ul id="pdf-modal-highlights" class="mt-4 p-3.5 rounded-xl bg-obsidian-950/80 border border-white/10 space-y-1.5 text-xs text-slate-200"></ul>
-
-            <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
-                <a id="pdf-modal-action" href="#" target="_blank" rel="noopener noreferrer" onclick="handlePdfClick(event)" class="btn-gold flex-1 py-2.5 px-5 text-center text-xs sm:text-sm">
-                    Abrir PDF no Google Drive
-                </a>
-                <button type="button" onclick="closePdfModal()" class="py-2.5 px-4 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-800 text-slate-300 border border-white/15 hover:text-white">
-                    Fechar
+                <button type="button" onclick="closeQuizModal()" aria-label="Fechar quiz" class="text-slate-400 hover:text-white text-xl leading-none px-2 py-1">
+                    &times;
                 </button>
             </div>
+
+            <div id="quiz-body" class="mt-5"></div>
         </div>
     </div>
 
-    <!-- =====================================================================
-         CONFIGURAÇÃO CENTRALIZADA DE LINKS, PDFS E QUIZZES (FÁCIL DE EDITAR)
-    ====================================================================== -->
     <script>
-        /**
-         * CONFIGURAÇÃO DOS PDFS E MATERIAIS DE APOIO
-         * Para vincular seus arquivos reais do Google Drive:
-         * Basta substituir o campo `driveUrl` pelo link compartilhado do seu PDF!
-         */
-        const PDF_MATERIALS_CONFIG = [
-            {
-                id: "mecanica",
-                category: "fisica",
-                categoryLabel: "Física",
-                title: "Lista de Exercícios - Mecânica",
-                description: "Cinemática, Leis de Newton, impulso, quantidade de movimento e conservação de energia mecânica com gabarito comentado.",
-                highlights: [
-                    "15 questões selecionadas (Ensino Médio & ENEM)",
-                    "Resolução comentada passo a passo",
-                    "Aplicações diretas em lançamentos e movimento"
-                ],
-                driveUrl: "https://drive.google.com/" // <-- Cole aqui o link do PDF no Google Drive
-            },
-            {
-                id: "termodinamica",
-                category: "fisica",
-                categoryLabel: "Física",
-                title: "Slides de Termodinâmica",
-                description: "Material visual completo sobre temperatura, calorimetria, trocas de calor, dilatação térmica e leis da termodinâmica.",
-                highlights: [
-                    "Esquemas visuais e gráficos de mudança de fase",
-                    "Exemplos aplicados ao cotidiano e tecnologia",
-                    "Resumo de fórmulas essenciais para revisão"
-                ],
-                driveUrl: "https://drive.google.com/" // <-- Cole aqui o link do PDF no Google Drive
-            },
-            {
-                id: "optica",
-                category: "fisica",
-                categoryLabel: "Física",
-                title: "Resumo de Óptica",
-                description: "Guia direto ao ponto sobre reflexão, refração, espelhos esféricos, lentes e funcionamento óptico de telescópios.",
-                highlights: [
-                    "Construção geométrica de imagens simplificada",
-                    "Fenômenos luminosos e instrumentos astronômicos",
-                    "Questões de fixação estilo Provão Paulista"
-                ],
-                driveUrl: "https://drive.google.com/" // <-- Cole aqui o link do PDF no Google Drive
-            },
-            {
-                id: "foguetes-oba",
-                category: "astronomia",
-                categoryLabel: "Astronomia & Matemática",
-                title: "Guias de Foguetes & OBA",
-                description: "Roteiro prático para construção de foguetes experimentais (MOBFOG/SP.ACE) e conteúdos-chave para a OBA.",
-                highlights: [
-                    "Aerodinâmica, centro de gravidade e ângulo de tiro",
-                    "Trigonometria e cálculos de alcance de voo",
-                    "Checklist de preparação para olimpíadas científicas"
-                ],
-                driveUrl: "https://drive.google.com/" // <-- Cole aqui o link do PDF no Google Drive
-            }
-        ];
-
-        /**
-         * BANCO DE QUESTÕES DAS 3 TRILHAS INTERATIVAS (5 QUESTÕES POR TRILHA)
-         */
-        const QUIZZES_CONFIG = {
+        /* ===================================================================
+           BANCO DE QUIZZES (5 TÓPICOS + EMBARALHAMENTO DE ALTERNATIVAS)
+        =================================================================== */
+        const QUIZZES = {
             fisica: {
-                category: "Física & Foguetes",
-                title: "Desafio de Lançamento de Foguetes.",
+                badge: 'Física & Foguetes',
+                title: 'Desafio de Lançamento de Foguetes',
                 questions: [
                     {
-                        q: "1. Durante o lançamento de um foguete de garrafa PET com água e ar comprimido, qual lei da Física explica diretamente o impulso para cima?",
+                        q: 'Qual princípio físico explica o impulso de um foguete ao expelir massa para trás?',
                         options: [
-                            "1ª Lei de Newton (Inércia): o foguete tende a manter seu estado de repouso.",
-                            "3ª Lei de Newton (Ação e Reação): a água ejetada para baixo empurra o foguete para cima.",
-                            "Lei de Ohm: a pressão elétrica impulsiona o fluido pela base.",
-                            "Princípio de Pascal: a gravidade é anulada dentro da câmara."
+                            'Conservação do momento linear / 3ª Lei de Newton (ação e reação)',
+                            'Lei de Ohm para resistência aerodinâmica',
+                            'Efeito fotoelétrico na atmosfera superior',
+                            'Dilatação térmica isotérmica da fuselagem'
                         ],
-                        answer: 1,
-                        explanation: "Ao expelir água e ar em alta velocidade para baixo (ação), o sistema recebe uma força de reação de mesma intensidade para cima, conservando a quantidade de movimento."
+                        correct: 0
                     },
                     {
-                        q: "2. Desprezando a resistência do ar, qual ângulo de lançamento em relação ao solo horizontal garante o maior alcance horizontal para um foguete?",
-                        options: ["30°", "45°", "60°", "90°"],
-                        answer: 1,
-                        explanation: "No lançamento oblíquo ideal, o alcance horizontal é proporcional a sen(2θ). O valor máximo ocorre quando 2θ = 90°, resultando em θ = 45°."
+                        q: 'Em um foguete de garrafa PET com água e ar pressurizado, qual o papel principal da água?',
+                        options: [
+                            'Aumentar a massa expelida e sustentar o empuxo por mais tempo',
+                            'Impedir que o ar se comprima antes do disparo',
+                            'Reduzir a gravidade local sobre o bico',
+                            'Transformar energia magnética em calor'
+                        ],
+                        correct: 0
                     },
                     {
-                        q: "3. Qual é a principal função aerodinâmica das aletas (empenas) posicionadas na base de um foguete experimental?",
+                        q: 'Qual a função das aletas na base de um foguete estudantil?',
                         options: [
-                            "Aumentar o peso total para reduzir a velocidade.",
-                            "Estabilizar o voo, deslocando o Centro de Pressão para trás do Centro de Gravidade.",
-                            "Armazenar ar comprimido extra durante a subida.",
-                            "Gerar sustentação lateral para o foguete fazer curvas."
+                            'Deslocar o centro de pressão para trás do centro de massa, dando estabilidade',
+                            'Aumentar o atrito para frear o foguete na subida',
+                            'Armazenar combustível líquido extra',
+                            'Eliminar a resistência do ar na ogiva'
                         ],
-                        answer: 1,
-                        explanation: "Para ter estabilidade aerodinâmica, o Centro de Pressão (CP) precisa ficar abaixo/atrás do Centro de Gravidade (CG), corrigindo desvios na trajetória."
-                    },
-                    {
-                        q: "4. Ao dobrar a pressão interna de lançamento (mantendo volume de água e massa otimizados), o que acontece com o impulso inicial do foguete?",
-                        options: [
-                            "Diminui pela metade devido ao atrito.",
-                            "Permanece idêntico, pois a pressão não altera a velocidade de ejeção.",
-                            "Aumenta, pois a maior diferença de pressão acelera a ejeção da água.",
-                            "Faz o foguete girar sem sair da base."
-                        ],
-                        answer: 2,
-                        explanation: "Quanto maior a pressão manométrica interna, maior a velocidade de saída do jato de água pelo bocal, gerando maior impulso (I = Δp)."
-                    },
-                    {
-                        q: "5. No ponto mais alto da trajetória parabólica de um foguete lançado obliquamente (sem resistência do ar), qual afirmação é verdadeira?",
-                        options: [
-                            "A velocidade total e a aceleração são ambas nulas.",
-                            "A componente vertical da velocidade é nula, mas a aceleração da gravidade continua atuando.",
-                            "A componente horizontal da velocidade atinge o valor zero.",
-                            "A energia cinética é máxima e a potencial é zero."
-                        ],
-                        answer: 1,
-                        explanation: "No ápice da trajetória, Vy = 0 instantaneamente, mas Vx permanece constante e a aceleração gravitacional (g ≈ 9,8 m/s²) continua atuando para baixo."
+                        correct: 0
                     }
                 ]
             },
             astronomia: {
-                category: "Astronomia & OBA",
-                title: "Quiz Espacial: O Céu é o Limite!",
+                badge: 'Astronomia & OBA',
+                title: 'Quiz Espacial: O Céu é o Limite!',
                 questions: [
                     {
-                        q: "1. De acordo com a Relatividade Geral de Einstein, o que acontece com a passagem do tempo próximo a um corpo supermassivo, como um buraco negro?",
+                        q: 'O que estabelece a 2ª Lei de Kepler (Lei das Áreas) para um planeta em órbita?',
                         options: [
-                            "O tempo passa mais rápido para quem está próximo ao buraco negro.",
-                            "O tempo sofre dilatação gravitacional e passa mais devagar em relação a um observador distante.",
-                            "O tempo não sofre nenhuma alteração em campos gravitacionais.",
-                            "O tempo anda para trás fora do horizonte de eventos."
+                            'A linha entre o Sol e o planeta varre áreas iguais em tempos iguais',
+                            'Todos os planetas têm órbitas perfeitamente circulares',
+                            'A velocidade orbital é constante em qualquer ponto da elipse',
+                            'O período orbital independe do semi-eixo maior'
                         ],
-                        answer: 1,
-                        explanation: "Campos gravitacionais intensos curvam o espaço-tempo e provocam dilatação temporal: relógios mais próximos de grandes massas atrasam em relação aos distantes."
+                        correct: 0
                     },
                     {
-                        q: "2. Segundo a Segunda Lei de Kepler (Lei das Áreas), como um planeta se move ao longo de sua órbita elíptica ao redor do Sol?",
+                        q: 'Por que a Estação Espacial Internacional (EEI) não cai na Terra mesmo estando sob gravidade?',
                         options: [
-                            "Com velocidade constante em todos os pontos da órbita.",
-                            "Mais rapidamente no periélio (mais perto do Sol) e mais lentamente no afélio (mais longe).",
-                            "Mais lentamente no periélio e mais rapidamente no afélio.",
-                            "Parando brevemente nos equinócios."
+                            'Porque sua velocidade tangencial faz a trajetória curvar junto com a superfície da Terra',
+                            'Porque acima de 400 km a gravidade da Terra é zero',
+                            'Porque ela fica suspensa por campos magnéticos solares',
+                            'Porque o vácuo espacial anula o peso'
                         ],
-                        answer: 1,
-                        explanation: "Como o segmento que liga o planeta ao Sol varre áreas iguais em tempos iguais, o planeta precisa se mover mais rápido quando está mais próximo do Sol."
+                        correct: 0
                     },
                     {
-                        q: "3. O que significa 'velocidade de escape' de um planeta, conceito fundamental para missões espaciais?",
+                        q: 'Qual fase da Lua ocorre quando a Lua está aproximadamente entre a Terra e o Sol (alinhamento aparente)?',
                         options: [
-                            "A velocidade de rotação do planeta em torno do próprio eixo.",
-                            "A velocidade mínima necessária para um objeto vencer a atração gravitacional do planeta sem propulsão adicional.",
-                            "A velocidade da luz na atmosfera terrestre.",
-                            "A velocidade máxima atingida por um satélite em órbita baixa."
+                            'Lua Nova',
+                            'Lua Cheia',
+                            'Quarto Minguante',
+                            'Lua Crescente Gibosa'
                         ],
-                        answer: 1,
-                        explanation: "Na Terra, a velocidade de escape na superfície é de aproximadamente 11,2 km/s (cerca de 40.320 km/h)."
-                    },
-                    {
-                        q: "4. Qual será o estágio final da evolução estelar de uma estrela de massa intermediária como o nosso Sol?",
-                        options: [
-                            "Buraco negro supermassivo.",
-                            "Estrela de nêutrons após supernova.",
-                            "Anã branca, após passar pela fase de gigante vermelha e nebulosa planetária.",
-                            "Planeta gasoso gigante."
-                        ],
-                        answer: 2,
-                        explanation: "Estrelas com massa semelhante à do Sol não explodem como supernovas; elas ejetam suas camadas externas e deixam um núcleo denso e quente chamado anã branca."
-                    },
-                    {
-                        q: "5. Em qual fase da Lua pode ocorrer um eclipse solar total observado da Terra?",
-                        options: [
-                            "Lua Cheia",
-                            "Lua Nova",
-                            "Quarto Crescente",
-                            "Quarto Minguante"
-                        ],
-                        answer: 1,
-                        explanation: "O eclipse solar ocorre quando a Lua se posiciona exatamente entre o Sol e a Terra, o que só é possível durante a fase de Lua Nova."
+                        correct: 0
                     }
                 ]
             },
             matematica: {
-                category: "Matemática & Lógica",
-                title: "Raciocínio Lógico em Física.",
+                badge: 'Matemática',
+                title: 'Raciocínio Lógico em Física',
                 questions: [
                     {
-                        q: "1. Dois vetores de módulos 6 N e 8 N atuam perpendicularmente (ângulo de 90°) sobre um mesmo corpo. Qual é o módulo da força resultante?",
-                        options: ["2 N", "10 N", "14 N", "48 N"],
-                        answer: 1,
-                        explanation: "Como os vetores são perpendiculares, aplicamos o Teorema de Pitágoras: R = √(6² + 8²) = √(36 + 64) = √100 = 10 N."
-                    },
-                    {
-                        q: "2. Em um gráfico de Velocidade (v) em função do Tempo (t) de um movimento retilíneo, o que representa geometricamente a área sob a curva?",
+                        q: 'Se a velocidade média de um móvel dobra no mesmo intervalo de tempo, o que acontece com o deslocamento?',
                         options: [
-                            "A aceleração média do móvel.",
-                            "O deslocamento escalar (distância percorrida) no intervalo.",
-                            "A massa total do foguete.",
-                            "A força resultante aplicada."
+                            'Também dobra (relação diretamente proporcional)',
+                            'Cai pela metade',
+                            'Quadruplica',
+                            'Permanece igual'
                         ],
-                        answer: 1,
-                        explanation: "Em qualquer gráfico v × t, a área entre a linha do gráfico e o eixo do tempo corresponde numericamente ao deslocamento Δs."
+                        correct: 0
                     },
                     {
-                        q: "3. Um foguete é lançado com velocidade inicial de 40 m/s formando 30° com a horizontal. Sabendo que sen(30°) = 0,5, qual é a componente vertical inicial Vy?",
-                        options: ["10 m/s", "20 m/s", "34,6 m/s", "40 m/s"],
-                        answer: 1,
-                        explanation: "Decompondo o vetor velocidade: Vy = V₀ · sen(30°) = 40 · 0,5 = 20 m/s."
-                    },
-                    {
-                        q: "4. A distância média Terra-Sol é de 1,5 × 10¹¹ m e a velocidade da luz é 3,0 × 10⁸ m/s. Quanto tempo a luz leva para chegar do Sol até a Terra?",
-                        options: ["50 segundos", "500 segundos (cerca de 8 min e 20 s)", "5.000 segundos", "5 segundos"],
-                        answer: 1,
-                        explanation: "t = d / v = (1,5 × 10¹¹) / (3,0 × 10⁸) = 0,5 × 10³ = 500 segundos, o que equivale a 8 minutos e 20 segundos."
-                    },
-                    {
-                        q: "5. Na fórmula da Energia Cinética Ec = (m · v²) / 2, se duplicarmos a velocidade v de um projétil mantendo sua massa constante, o que ocorre com a energia cinética?",
+                        q: 'No gráfico velocidade × tempo (v × t) de um movimento retilíneo uniformemente variado, o que representa a área sob a curva?',
                         options: [
-                            "Também duplica (2×).",
-                            "Triplica (3×).",
-                            "Quadruplica (4×).",
-                            "Permanece constante."
+                            'O deslocamento escalar (Δs)',
+                            'A aceleração média',
+                            'A massa do corpo',
+                            'A temperatura do sistema'
                         ],
-                        answer: 2,
-                        explanation: "Como a velocidade está elevada ao quadrado, ao multiplicar v por 2, a energia cinética é multiplicada por 2² = 4."
+                        correct: 0
+                    },
+                    {
+                        q: 'Qual é o valor de 3,6 × 10³ m/s convertido para km/h?',
+                        options: [
+                            '12.960 km/h',
+                            '3.600 km/h',
+                            '1.000 km/h',
+                            '360 km/h'
+                        ],
+                        correct: 0
+                    }
+                ]
+            },
+            termodinamica: {
+                badge: 'Termodinâmica',
+                title: 'Calor, Gases e Máquinas Térmicas',
+                questions: [
+                    {
+                        q: 'Na escala Kelvin, qual temperatura corresponde a 27 °C aproximadamente?',
+                        options: [
+                            '300 K',
+                            '246 K',
+                            '100 K',
+                            '-246 K'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        q: 'O que afirma a 2ª Lei da Termodinâmica sobre uma máquina térmica operando entre duas fontes?',
+                        options: [
+                            'É impossível converter 100% do calor absorvido em trabalho sem rejeitar calor a uma fonte fria',
+                            'O rendimento de qualquer máquina térmica pode ultrapassar 100%',
+                            'O calor flui espontaneamente do corpo mais frio para o mais quente',
+                            'A entropia de um sistema isolado sempre diminui'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        q: 'Qual processo de transferência de calor ocorre sem necessidade de meio material?',
+                        options: [
+                            'Irradiação térmica (ondas eletromagnéticas)',
+                            'Condução térmica em barras metálicas',
+                            'Convecção natural em líquidos',
+                            'Propagação sonora em gases'
+                        ],
+                        correct: 0
+                    }
+                ]
+            },
+            eletromagnetismo: {
+                badge: 'Eletromagnetismo',
+                title: 'Circuitos, Campos e Ondas',
+                questions: [
+                    {
+                        q: 'Pela 1ª Lei de Ohm (U = R · i), se a tensão em um resistor ôhmico dobra mantendo a resistência constante, a corrente elétrica:',
+                        options: [
+                            'Dobra de valor',
+                            'Fica quatro vezes menor',
+                            'Não se altera',
+                            'Vira corrente alternada'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        q: 'Em um circuito em série com lâmpadas idênticas, o que acontece se uma lâmpada queimar e abrir o circuito?',
+                        options: [
+                            'Todas as outras apagam, pois a corrente é interrompida',
+                            'As demais brilham com o dobro da potência',
+                            'Apenas a lâmpada queimada apaga',
+                            'A resistência total do circuito cai a zero'
+                        ],
+                        correct: 0
+                    },
+                    {
+                        q: 'Qual fenômeno está na base do funcionamento de um transformador e de geradores elétricos?',
+                        options: [
+                            'Indução eletromagnética (variação de fluxo magnético)',
+                            'Reflexão total interna em fibras ópticas',
+                            'Efeito Doppler acústico',
+                            'Empuxo hidrostático'
+                        ],
+                        correct: 0
                     }
                 ]
             }
         };
 
-        // =====================================================================
-        // RENDERIZAÇÃO E FILTRO DOS CARDS DE MATERIAL DE APOIO
-        // =====================================================================
-        function renderMaterials(filterCategory = 'todos') {
+        /* ===================================================================
+           MATERIAIS POR SÉRIE (1º, 2º E 3º ANO) — PRONTO PARA SEUS LINKS DO DRIVE
+        =================================================================== */
+        const MATERIALS = [
+            {
+                id: 'm1',
+                grade: '1ano',
+                gradeLabel: '1º Ano',
+                area: 'fisica',
+                areaLabel: 'Física',
+                title: 'Cinemática & Leis de Newton',
+                desc: 'Movimento uniforme, gráficos v×t, forças e dinâmica aplicada a lançamentos.',
+                url: 'https://drive.google.com/'
+            },
+            {
+                id: 'm2',
+                grade: '1ano',
+                gradeLabel: '1º Ano',
+                area: 'astronomia',
+                areaLabel: 'Astronomia',
+                title: 'Introdução à Astronomia & OBA',
+                desc: 'Movimentos da Terra, fases da Lua, estações do ano e questões comentadas.',
+                url: 'https://drive.google.com/'
+            },
+            {
+                id: 'm3',
+                grade: '2ano',
+                gradeLabel: '2º Ano',
+                area: 'fisica',
+                areaLabel: 'Física',
+                title: 'Termologia, Gases & Ondulatória',
+                desc: 'Escalas termométricas, calorimetria, leis dos gases e ondas mecânicas.',
+                url: 'https://drive.google.com/'
+            },
+            {
+                id: 'm4',
+                grade: '2ano',
+                gradeLabel: '2º Ano',
+                area: 'matematica',
+                areaLabel: 'Matemática',
+                title: 'Funções, Trigonometria e Proporções',
+                desc: 'Ferramentas matemáticas essenciais para resolver problemas de Física no 2º ano.',
+                url: 'https://drive.google.com/'
+            },
+            {
+                id: 'm5',
+                grade: '3ano',
+                gradeLabel: '3º Ano',
+                area: 'fisica',
+                areaLabel: 'Física',
+                title: 'Eletrostática, Eletrodinâmica & Magnetismo',
+                desc: 'Carga elétrica, Lei de Ohm, circuitos, campo magnético e indução.',
+                url: 'https://drive.google.com/'
+            },
+            {
+                id: 'm6',
+                grade: '3ano',
+                gradeLabel: '3º Ano',
+                area: 'astronomia',
+                areaLabel: 'Astronomia',
+                title: 'Gravitação, Órbitas & Relatividade',
+                desc: 'Leis de Kepler, gravitação universal e introdução à dilatação temporal.',
+                url: 'https://drive.google.com/'
+            }
+        ];
+
+        let activeGrade = 'todas';
+        let activeArea = 'todos';
+
+        function setGradeFilter(grade) {
+            activeGrade = grade;
+            document.querySelectorAll('.grade-pill').forEach(btn => {
+                const isSelected = btn.dataset.grade === grade;
+                btn.className = isSelected
+                    ? 'grade-pill px-4 py-1.5 rounded-full text-xs font-bold bg-gold-500 text-obsidian-950 transition-all'
+                    : 'grade-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-obsidian-800 text-slate-300 border border-gold-500/35 hover:border-gold-400 transition-all';
+            });
+            renderMaterials();
+        }
+
+        function setAreaFilter(area) {
+            activeArea = area;
+            document.querySelectorAll('.area-pill').forEach(btn => {
+                const isSelected = btn.dataset.area === area;
+                btn.className = isSelected
+                    ? 'area-pill px-3.5 py-1 rounded-full text-xs font-bold bg-gold-400/20 text-gold-300 border border-gold-400/60 transition-all'
+                    : 'area-pill px-3.5 py-1 rounded-full text-xs font-medium bg-obsidian-850 text-slate-400 border border-white/10 hover:border-gold-400/50 transition-all';
+            });
+            renderMaterials();
+        }
+
+        function renderMaterials() {
             const grid = document.getElementById('materials-grid');
-            grid.innerHTML = '';
+            const filtered = MATERIALS.filter(item => {
+                const matchGrade = activeGrade === 'todas' || item.grade === activeGrade;
+                const matchArea = activeArea === 'todos' || item.area === activeArea;
+                return matchGrade && matchArea;
+            });
 
-            const items = filterCategory === 'todos'
-                ? PDF_MATERIALS_CONFIG
-                : PDF_MATERIALS_CONFIG.filter(m => m.category === filterCategory);
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full gold-card p-6 text-center text-sm text-slate-400">
+                        Nenhum material encontrado para essa combinação de série e área ainda.
+                    </div>
+                `;
+                return;
+            }
 
-            items.forEach(item => {
-                const card = document.createElement('article');
-                card.className = 'gold-card p-6 flex flex-col items-center text-center justify-between';
-                card.innerHTML = `
-                    <div class="flex flex-col items-center">
-                        <!-- Ícone de Documento com Contorno Dourado -->
-                        <div class="w-14 h-14 rounded-2xl bg-obsidian-950/90 border border-gold-500/40 flex items-center justify-center text-gold-400 mb-4">
-                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                                <line x1="8" y1="13" x2="16" y2="13"/>
-                                <line x1="8" y1="17" x2="13" y2="17"/>
-                            </svg>
+            grid.innerHTML = filtered.map(item => `
+                <article class="gold-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                                ${item.gradeLabel}
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-400">
+                                ${item.areaLabel}
+                            </span>
                         </div>
-                        <h3 class="font-display text-base sm:text-lg font-bold text-white leading-snug mb-5">
+                        <h3 class="font-display text-base sm:text-lg font-bold text-white leading-snug">
                             ${item.title}
                         </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                            ${item.desc}
+                        </p>
                     </div>
-                    <button type="button" onclick="openPdfModal('${item.id}')" class="btn-gold w-full py-2.5 px-4 text-xs sm:text-sm">
-                        Baixar PDF
-                    </button>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function filterMaterials(category) {
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                const active = btn.getAttribute('data-filter') === category;
-                btn.className = active
-                    ? 'filter-pill px-4 py-1.5 rounded-full text-xs font-bold bg-gold-500 text-obsidian-950 transition-all'
-                    : 'filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-obsidian-800 text-slate-300 border border-gold-500/35 hover:border-gold-400 transition-all';
-            });
-            renderMaterials(category);
-        }
-
-        // =====================================================================
-        // MODAL DE PDF (PRÉ-VISUALIZAÇÃO + LINK GOOGLE DRIVE)
-        // =====================================================================
-        let activePdfItem = null;
-
-        function openPdfModal(id) {
-            const item = PDF_MATERIALS_CONFIG.find(m => m.id === id);
-            if (!item) return;
-
-            activePdfItem = item;
-            document.getElementById('pdf-modal-tag').textContent = item.categoryLabel;
-            document.getElementById('pdf-modal-title').textContent = item.title;
-            document.getElementById('pdf-modal-desc').textContent = item.description;
-
-            const highlightsList = document.getElementById('pdf-modal-highlights');
-            highlightsList.innerHTML = item.highlights.map(h => `
-                <li class="flex items-start gap-2">
-                    <span class="text-gold-400 font-bold">•</span>
-                    <span>${h}</span>
-                </li>
+                    <div class="mt-5 pt-3 border-t border-white/10">
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2 px-4 text-xs inline-flex items-center justify-center">
+                            Abrir Material (Drive)
+                        </a>
+                    </div>
+                </article>
             `).join('');
-
-            const actionLink = document.getElementById('pdf-modal-action');
-            actionLink.href = item.driveUrl;
-
-            const modal = document.getElementById('pdf-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
         }
 
-        function closePdfModal() {
-            const modal = document.getElementById('pdf-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+        /* ===================================================================
+           LÓGICA DO QUIZ + EMBARALHAMENTO + CONFETES AO GABARITAR
+        =================================================================== */
+        let currentQuizKey = null;
+        let sessionQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
 
-        function handlePdfClick(event) {
-            if (activePdfItem && activePdfItem.driveUrl === 'https://drive.google.com/') {
-                event.preventDefault();
-                showToast(`Abrindo Google Drive — substitua o link de "${activePdfItem.title}" no topo do script pelo seu PDF.`);
-                window.open('https://drive.google.com/', '_blank', 'noopener,noreferrer');
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
             }
+            return copy;
         }
 
-        // =====================================================================
-        // LÓGICA DO QUIZ INTERATIVO NO MODAL
-        // =====================================================================
-        let activeQuizKey = 'fisica';
-        let questionIdx = 0;
-        let currentScore = 0;
-        let hasAnswered = false;
+        function buildShuffledQuestions(rawQuestions) {
+            return shuffleArray(rawQuestions).map(item => {
+                const tagged = item.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === item.correct
+                }));
+                const shuffledOpts = shuffleArray(tagged);
+                return {
+                    q: item.q,
+                    options: shuffledOpts.map(o => o.text),
+                    correctIndex: shuffledOpts.findIndex(o => o.isCorrect)
+                };
+            });
+        }
 
-        function openQuizModal(key) {
-            activeQuizKey = key;
-            questionIdx = 0;
-            currentScore = 0;
-            hasAnswered = false;
+        function openQuizModal(topicKey) {
+            const quiz = QUIZZES[topicKey];
+            if (!quiz) return;
 
-            const quiz = QUIZZES_CONFIG[key];
-            document.getElementById('quiz-modal-category').textContent = quiz.category;
-            document.getElementById('quiz-modal-title').textContent = quiz.title;
+            currentQuizKey = topicKey;
+            sessionQuestions = buildShuffledQuestions(quiz.questions);
+            currentIndex = 0;
+            score = 0;
+            answered = false;
 
-            document.getElementById('quiz-progress-wrapper').classList.remove('hidden');
-            document.getElementById('quiz-body').classList.remove('hidden');
-            document.getElementById('quiz-summary-view').classList.add('hidden');
+            document.getElementById('quiz-badge').textContent = quiz.badge;
+            document.getElementById('quiz-title').textContent = quiz.title;
 
             const modal = document.getElementById('quiz-modal');
             modal.classList.remove('hidden');
@@ -987,179 +931,179 @@
         }
 
         function renderQuestion() {
-            const quiz = QUIZZES_CONFIG[activeQuizKey];
-            const total = quiz.questions.length;
-            const current = quiz.questions[questionIdx];
-            hasAnswered = false;
-
-            document.getElementById('quiz-step-label').textContent = `Questão ${questionIdx + 1} de ${total}`;
-            document.getElementById('quiz-live-score').textContent = currentScore;
-            document.getElementById('quiz-progress-fill').style.width = `${((questionIdx + 1) / total) * 100}%`;
-            document.getElementById('quiz-question-text').textContent = current.q;
-
-            const container = document.getElementById('quiz-options-container');
-            container.innerHTML = '';
-
+            answered = false;
+            const total = sessionQuestions.length;
+            const item = sessionQuestions[currentIndex];
             const letters = ['A', 'B', 'C', 'D'];
-            current.options.forEach((optText, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'w-full text-left p-3.5 rounded-xl bg-obsidian-950/90 hover:bg-obsidian-800 border border-white/10 hover:border-gold-400/60 transition-all flex items-start gap-3 group';
-                btn.onclick = () => selectAnswer(idx);
-                btn.innerHTML = `
-                    <span class="w-7 h-7 rounded-lg bg-obsidian-800 group-hover:bg-gold-500 group-hover:text-obsidian-950 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
-                        ${letters[idx]}
-                    </span>
-                    <span class="text-xs sm:text-sm text-slate-200 pt-1 leading-snug">${optText}</span>
-                `;
-                container.appendChild(btn);
-            });
+            const body = document.getElementById('quiz-body');
 
-            document.getElementById('quiz-feedback-box').classList.add('hidden');
-            document.getElementById('quiz-next-button').classList.add('hidden');
+            body.innerHTML = `
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                    <span>Questão ${currentIndex + 1} de ${total}</span>
+                    <span>Acertos: <strong class="text-gold-400">${score}</strong></span>
+                </div>
+
+                <p class="text-sm sm:text-base font-semibold text-white leading-relaxed mb-4">
+                    ${item.q}
+                </p>
+
+                <div class="space-y-2.5">
+                    ${item.options.map((opt, idx) => `
+                        <button type="button" onclick="selectOption(${idx})" data-opt="${idx}" class="quiz-opt w-full text-left p-3.5 rounded-xl bg-obsidian-900 border border-white/15 hover:border-gold-400 text-xs sm:text-sm text-slate-200 transition-all flex items-start gap-3">
+                            <span class="font-bold text-gold-400 shrink-0">${letters[idx]})</span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="quiz-feedback" class="mt-4 min-h-[24px] text-xs sm:text-sm font-medium"></div>
+
+                <div class="mt-5 flex justify-end">
+                    <button type="button" id="quiz-next-btn" onclick="nextQuestion()" disabled class="btn-gold px-6 py-2.5 text-xs sm:text-sm opacity-40 cursor-not-allowed">
+                        ${currentIndex + 1 === total ? 'Ver Resultado' : 'Próxima Questão'}
+                    </button>
+                </div>
+            `;
         }
 
-        function selectAnswer(chosenIndex) {
-            if (hasAnswered) return;
-            hasAnswered = true;
+        function selectOption(selectedIdx) {
+            if (answered) return;
+            answered = true;
 
-            const quiz = QUIZZES_CONFIG[activeQuizKey];
-            const current = quiz.questions[questionIdx];
-            const isRight = chosenIndex === current.answer;
+            const item = sessionQuestions[currentIndex];
+            const buttons = document.querySelectorAll('.quiz-opt');
+            const feedback = document.getElementById('quiz-feedback');
+            const nextBtn = document.getElementById('quiz-next-btn');
 
-            if (isRight) {
-                currentScore++;
-                document.getElementById('quiz-live-score').textContent = currentScore;
-            }
-
-            const buttons = document.getElementById('quiz-options-container').querySelectorAll('button');
             buttons.forEach((btn, idx) => {
                 btn.disabled = true;
-                if (idx === current.answer) {
-                    btn.className = 'w-full text-left p-3.5 rounded-xl bg-emerald-500/20 border-2 border-emerald-400 flex items-start gap-3';
-                } else if (idx === chosenIndex && !isRight) {
-                    btn.className = 'w-full text-left p-3.5 rounded-xl bg-rose-500/20 border-2 border-rose-400 flex items-start gap-3';
-                } else {
-                    btn.className = 'w-full text-left p-3.5 rounded-xl bg-obsidian-950/60 border border-white/5 opacity-55 flex items-start gap-3';
+                if (idx === item.correctIndex) {
+                    btn.classList.remove('border-white/15', 'bg-obsidian-900');
+                    btn.classList.add('border-emerald-400', 'bg-emerald-950/50', 'text-emerald-200');
+                } else if (idx === selectedIdx && idx !== item.correctIndex) {
+                    btn.classList.remove('border-white/15', 'bg-obsidian-900');
+                    btn.classList.add('border-rose-400', 'bg-rose-950/50', 'text-rose-200');
                 }
             });
 
-            const fbBox = document.getElementById('quiz-feedback-box');
-            const fbHeading = document.getElementById('quiz-feedback-heading');
-            const fbText = document.getElementById('quiz-feedback-text');
-
-            fbBox.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-400/50', 'bg-rose-500/15', 'border-rose-400/50');
-
-            if (isRight) {
-                fbBox.classList.add('bg-emerald-500/15', 'border-emerald-400/50');
-                fbHeading.textContent = 'Resposta Correta!';
-                fbHeading.className = 'font-bold text-emerald-300 mb-1';
+            if (selectedIdx === item.correctIndex) {
+                score++;
+                feedback.innerHTML = `<span class="text-emerald-300">Resposta correta! Mandou muito bem.</span>`;
             } else {
-                fbBox.classList.add('bg-rose-500/15', 'border-rose-400/50');
-                fbHeading.textContent = 'Veja a explicação científica:';
-                fbHeading.className = 'font-bold text-rose-300 mb-1';
+                feedback.innerHTML = `<span class="text-rose-300">Não foi dessa vez — a alternativa correta ficou destacada em verde.</span>`;
             }
 
-            fbText.textContent = current.explanation;
-
-            const nextBtn = document.getElementById('quiz-next-button');
-            nextBtn.textContent = questionIdx < quiz.questions.length - 1 ? 'Próxima Questão' : 'Ver Placar Final';
-            nextBtn.classList.remove('hidden');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-40', 'cursor-not-allowed');
         }
 
-        function handleNextQuestion() {
-            const quiz = QUIZZES_CONFIG[activeQuizKey];
-            if (questionIdx < quiz.questions.length - 1) {
-                questionIdx++;
+        function nextQuestion() {
+            if (!answered) return;
+            if (currentIndex + 1 < sessionQuestions.length) {
+                currentIndex++;
                 renderQuestion();
             } else {
-                document.getElementById('quiz-progress-wrapper').classList.add('hidden');
-                document.getElementById('quiz-body').classList.add('hidden');
-                document.getElementById('quiz-summary-view').classList.remove('hidden');
-
-                const total = quiz.questions.length;
-                document.getElementById('quiz-final-ratio').textContent = `${currentScore}/${total}`;
-
-                let msg = '';
-                if (currentScore === total) {
-                    msg = 'Pontuação máxima! Domínio digno de medalha olímpica na SP.ACE e OBA.';
-                } else if (currentScore >= 3) {
-                    msg = 'Ótimo desempenho! Baixe os PDFs de apoio na seção abaixo para gabaritar na próxima.';
-                } else {
-                    msg = 'Bom treino! Revise as explicações de cada questão e tente novamente.';
-                }
-                document.getElementById('quiz-final-feedback').textContent = msg;
+                showQuizResult();
             }
         }
 
-        function restartCurrentQuiz() {
-            openQuizModal(activeQuizKey);
+        function triggerConfettiCelebration() {
+            if (typeof confetti !== 'function') return;
+            const colors = ['#e2be68', '#f3dc99', '#38bdf8', '#34d399', '#ffffff'];
+
+            confetti({
+                particleCount: 95,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 60,
+                    angle: 60,
+                    spread: 65,
+                    origin: { x: 0.15, y: 0.65 },
+                    colors
+                });
+                confetti({
+                    particleCount: 60,
+                    angle: 120,
+                    spread: 65,
+                    origin: { x: 0.85, y: 0.65 },
+                    colors
+                });
+            }, 220);
         }
 
-        function copyQuizResult() {
-            const quiz = QUIZZES_CONFIG[activeQuizKey];
-            const text = `Acertei ${currentScore}/${quiz.questions.length} na trilha "${quiz.title}" do Prof. Isaías Azevedo (@isa_azevedomax)! 🚀🔭`;
-            copyText(text, 'Resultado copiado! Cole nos Stories ou envie para seus colegas.');
-        }
+        function showQuizResult() {
+            const total = sessionQuestions.length;
+            const gabaritou = score === total;
+            const body = document.getElementById('quiz-body');
 
-        // =====================================================================
-        // UTILITÁRIOS (NAVEGAÇÃO ATIVA, CLIPBOARD E TOAST)
-        // =====================================================================
-        function copyContactInfo() {
-            const info = `Prof. Isaías Azevedo | Física & Ciência • Instagram: @isa_azevedomax • Portal: ${window.location.href}`;
-            copyText(info, 'Contato e link do portal copiados com sucesso!');
-        }
-
-        function copyText(text, toastMessage) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                showToast(toastMessage);
-            } catch (e) {
-                showToast('Não foi possível copiar automaticamente.');
+            if (gabaritou) {
+                triggerConfettiCelebration();
             }
-            document.body.removeChild(textarea);
+
+            body.innerHTML = `
+                <div class="text-center py-4 space-y-4">
+                    ${gabaritou ? `
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-400 text-gold-300 text-xs font-bold uppercase tracking-wider">
+                            Gabarito Perfeito • 100%
+                        </div>
+                        <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-gold-300">
+                            Parabéns! Você gabaritou o quiz!
+                        </h4>
+                        <p class="text-xs sm:text-sm text-slate-200 max-w-md mx-auto leading-relaxed">
+                            Domínio total: você acertou todas as <strong class="text-white">${total} de ${total}</strong> questões. Pronto para o próximo desafio científico?
+                        </p>
+                    ` : `
+                        <h4 class="font-display text-xl sm:text-2xl font-bold text-white">
+                            Quiz Concluído!
+                        </h4>
+                        <p class="text-sm text-slate-300">
+                            Você acertou <strong class="text-gold-400">${score} de ${total}</strong> questões.
+                        </p>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto">
+                            Dica: tente novamente para acertar 100% e acionar a celebração de gabarito!
+                        </p>
+                    `}
+
+                    <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="openQuizModal('${currentQuizKey}')" class="btn-gold px-6 py-2.5 text-xs sm:text-sm">
+                            Jogar Novamente
+                        </button>
+                        <button type="button" onclick="closeQuizModal()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-300 border border-white/15 hover:border-gold-400 transition-colors">
+                            Fechar
+                        </button>
+                    </div>
+                </div>
+            `;
         }
 
+        /* ===================================================================
+           UTILITÁRIOS (TOAST & COPIAR LINK)
+        =================================================================== */
         function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = 'pointer-events-auto max-w-xs sm:max-w-sm bg-obsidian-800 text-white border border-gold-500/60 shadow-2xl rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all';
-            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span><span>${message}</span>`;
+            toast.className = 'bg-obsidian-800 border border-gold-500/60 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl animate-modal';
+            toast.textContent = message;
             container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 250);
-            }, 3800);
+            setTimeout(() => toast.remove(), 2800);
         }
 
-        // Atualiza link ativo na navegação superior
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-                link.classList.add('active');
-            });
-        });
+        function copyPortalLink() {
+            const url = 'https://isa-fisica-lab.github.io/portal-fisico/';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => showToast('Link do portal copiado!'));
+            } else {
+                showToast(url);
+            }
+        }
 
-        // Fecha modais ao clicar fora do cartão
-        ['quiz-modal', 'pdf-modal'].forEach(modalId => {
-            const modalEl = document.getElementById(modalId);
-            modalEl.addEventListener('click', (e) => {
-                if (e.target === modalEl) {
-                    modalEl.classList.add('hidden');
-                    modalEl.classList.remove('flex');
-                }
-            });
-        });
-
-        // Inicializa os cards de Material de Apoio ao carregar
-        window.addEventListener('DOMContentLoaded', () => {
-            renderMaterials('todos');
-        });
+        // Inicializa os materiais na carga da página
+        renderMaterials();
     </script>
 </body>
 </html>
