@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prof. Isaías Azevedo | Física, Astronomia &amp; Ciência | @isa_azevedomax</title>
-    <meta name="description" content="Portal autoral de Física, Astronomia, Física Moderna e Matemática do Prof. Isaías Azevedo (@isa_azevedomax). Quizzes comentados, aulas por série, livros, foguetes e conquistas científicas.">
+    <meta name="description" content="Portal autoral de Física, Astronomia, Física Moderna e Matemática do Prof. Isaías Azevedo (@isa_azevedomax). Quizzes comentados, aulas por série, livros, foguetes, trajetória e conquistas científicas.">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -124,11 +124,89 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- =====================================================================
-         CABEÇALHO E NAVEGAÇÃO SUPERIOR CENTRALIZADA
+         MENU LATERAL ESQUERDO (ÍNDICE DO LABORATÓRIO)
+    ====================================================================== -->
+    <div id="menu-backdrop" onclick="closeSideMenu()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm transition-opacity"></div>
+    <aside id="side-menu" aria-label="Índice de seções do portal" class="fixed top-0 left-0 z-50 h-full w-72 max-w-[85vw] bg-obsidian-850 border-r border-gold-500/45 shadow-2xl -translate-x-full transition-transform duration-250 ease-out flex flex-col justify-between p-6">
+        <div>
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-gold-400">Navegação Direta</span>
+                    <p class="font-display text-base font-bold text-white">Índice do Portal</p>
+                </div>
+                <button type="button" onclick="closeSideMenu()" aria-label="Fechar menu lateral" class="w-8 h-8 rounded-lg border border-white/15 text-slate-300 hover:text-gold-300 hover:border-gold-400/50 flex items-center justify-center text-lg leading-none">
+                    &times;
+                </button>
+            </div>
+
+            <ul class="mt-5 space-y-2 font-mono text-xs">
+                <li>
+                    <a href="#inicio" onclick="closeSideMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian-900/80 border border-white/10 hover:border-gold-400/60 text-slate-200 hover:text-gold-300 transition-colors">
+                        <span><strong class="text-gold-400 mr-2">01</strong>Início</span>
+                        <span class="text-slate-500">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#quizzes" onclick="closeSideMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian-900/80 border border-white/10 hover:border-gold-400/60 text-slate-200 hover:text-gold-300 transition-colors">
+                        <span><strong class="text-gold-400 mr-2">02</strong>Trilhas de Quiz</span>
+                        <span class="text-slate-500">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#aulas" onclick="closeSideMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian-900/80 border border-white/10 hover:border-gold-400/60 text-slate-200 hover:text-gold-300 transition-colors">
+                        <span><strong class="text-gold-400 mr-2">03</strong>Aulas (1º, 2º e 3º)</span>
+                        <span class="text-slate-500">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#livros" onclick="closeSideMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian-900/80 border border-white/10 hover:border-gold-400/60 text-slate-200 hover:text-gold-300 transition-colors">
+                        <span><strong class="text-gold-400 mr-2">04</strong>Livros Indicados</span>
+                        <span class="text-slate-500">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#foguetes" onclick="closeSideMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian-900/80 border border-white/10 hover:border-gold-400/60 text-slate-200 hover:text-gold-300 transition-colors">
+                        <span><strong class="text-gold-400 mr-2">05</strong>Projetos &amp; Conquistas</span>
+                        <span class="text-slate-500">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#sobre" onclick="closeSideMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian-900/80 border border-white/10 hover:border-gold-400/60 text-slate-200 hover:text-gold-300 transition-colors">
+                        <span><strong class="text-gold-400 mr-2">06</strong>Sobre Mim</span>
+                        <span class="text-slate-500">&rarr;</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#contato" onclick="closeSideMenu()" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian-900/80 border border-white/10 hover:border-gold-400/60 text-slate-200 hover:text-gold-300 transition-colors">
+                        <span><strong class="text-gold-400 mr-2">07</strong>Contato</span>
+                        <span class="text-slate-500">&rarr;</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 text-[11px] text-slate-400">
+            <p class="font-display font-bold text-white">Prof. Isaías Azevedo</p>
+            <p class="font-mono text-[10px] text-gold-400 mt-0.5">@isa_azevedomax</p>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         CABEÇALHO E NAVEGAÇÃO SUPERIOR CENTRALIZADA + BOTÃO ESQUERDO
     ====================================================================== -->
     <header class="sticky top-0 z-40 bg-obsidian-900/95 backdrop-blur-md border-b border-gold-500/25">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-3.5 pb-3 flex flex-col items-center text-center">
-            <a href="#inicio" class="inline-flex flex-wrap items-center justify-center gap-3 group">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-3.5 pb-3 relative flex flex-col items-center text-center">
+            <!-- Botão de Menu no Canto Superior Esquerdo -->
+            <button type="button" onclick="openSideMenu()" aria-label="Abrir menu de tópicos" class="fixed top-3.5 left-3 sm:left-5 z-40 inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-obsidian-800/95 border border-gold-500/50 text-gold-300 hover:border-gold-400 hover:text-gold-200 shadow-lg transition-all">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+                <span class="font-mono text-[11px] font-semibold hidden sm:inline">Tópicos</span>
+            </button>
+
+            <a href="#inicio" class="inline-flex flex-wrap items-center justify-center gap-3 group pl-10 sm:pl-0">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-obsidian-800 border-2 border-gold-500 flex items-center justify-center shadow-md shadow-gold-500/15 shrink-0 group-hover:scale-105 transition-transform">
                     <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
@@ -142,12 +220,13 @@
                 </span>
             </a>
 
-            <nav aria-label="Navegação principal" class="mt-2.5 pt-2.5 border-t border-white/10 w-full flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-7 text-xs sm:text-sm font-medium text-slate-300">
+            <nav aria-label="Navegação principal" class="mt-2.5 pt-2.5 border-t border-white/10 w-full flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-6 text-xs sm:text-sm font-medium text-slate-300">
                 <a href="#inicio" data-nav="inicio" class="nav-link active">Início</a>
                 <a href="#quizzes" data-nav="quizzes" class="nav-link">Quizzes</a>
                 <a href="#aulas" data-nav="aulas" class="nav-link">Aulas</a>
                 <a href="#livros" data-nav="livros" class="nav-link">Livros</a>
-                <a href="#foguetes" data-nav="foguetes" class="nav-link">Projetos &amp; Conquistas</a>
+                <a href="#foguetes" data-nav="foguetes" class="nav-link">Projetos</a>
+                <a href="#sobre" data-nav="sobre" class="nav-link">Sobre Mim</a>
                 <a href="#contato" data-nav="contato" class="nav-link">Contato</a>
             </nav>
         </div>
@@ -271,7 +350,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                    <!-- Quiz 1 -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
                             <span class="font-mono inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-300 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
@@ -289,7 +367,6 @@
                         </button>
                     </article>
 
-                    <!-- Quiz 2 -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
                             <span class="font-mono inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-300 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
@@ -307,7 +384,6 @@
                         </button>
                     </article>
 
-                    <!-- Quiz 3 -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
                             <span class="font-mono inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-300 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
@@ -325,7 +401,6 @@
                         </button>
                     </article>
 
-                    <!-- Quiz 4 -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
                             <span class="font-mono inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-300 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
@@ -343,7 +418,6 @@
                         </button>
                     </article>
 
-                    <!-- Quiz 5 -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
                             <span class="font-mono inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-300 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
@@ -361,7 +435,6 @@
                         </button>
                     </article>
 
-                    <!-- Quiz 6 -->
                     <article class="gold-card p-6 flex flex-col items-center text-center justify-between">
                         <div class="w-full">
                             <span class="font-mono inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-300 bg-gold-500/10 border border-gold-500/30 px-2.5 py-0.5 rounded-full mb-3">
@@ -564,6 +637,81 @@
                 </div>
             </div>
         </section>
+
+        <!-- =====================================================================
+             SEÇÃO 4: SOBRE MIM (FOTO + TRAJETÓRIA ACADÊMICA & DOCENTE)
+        ====================================================================== -->
+        <section id="sobre" class="py-12 sm:py-16 border-t border-white/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-8 sm:mb-10">
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-gold-400/90">Autoria &amp; Caminhada</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                        Sobre Mim
+                    </h2>
+                </div>
+
+                <div class="gold-card p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 items-center">
+                        <!-- Coluna da Foto -->
+                        <div class="md:col-span-4 flex flex-col items-center text-center">
+                            <div class="w-44 h-52 sm:w-48 sm:h-56 rounded-2xl p-1 bg-gradient-to-b from-gold-300 via-gold-500 to-gold-600 shadow-xl shadow-gold-500/15 overflow-hidden">
+                                <img
+                                    src="assets/1000800973.jpg"
+                                    alt="Retrato do Prof. Isaías Azevedo"
+                                    onerror="this.style.display='none'; document.getElementById('photo-fallback').classList.remove('hidden');"
+                                    class="w-full h-full object-cover object-top rounded-[13px] bg-obsidian-900"
+                                >
+                                <div id="photo-fallback" class="hidden w-full h-full rounded-[13px] bg-obsidian-900 flex flex-col items-center justify-center p-4 text-center">
+                                    <span class="font-display text-2xl font-extrabold text-gold-400">IA</span>
+                                    <span class="font-mono text-[10px] text-slate-400 mt-1">assets/1000800973.jpg</span>
+                                </div>
+                            </div>
+                            <p class="font-display text-sm font-bold text-white mt-3">
+                                Prof. Isaías Azevedo
+                            </p>
+                            <p class="font-mono text-[11px] text-gold-300">
+                                Física • Ciências • @isa_azevedomax
+                            </p>
+                        </div>
+
+                        <!-- Coluna da Trajetória Acadêmica e Docente -->
+                        <div class="md:col-span-8 space-y-4 text-center md:text-left">
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+                                Trajetória Acadêmica, Sala de Aula e Experimentação
+                            </h3>
+
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Sou licenciado em <strong class="text-white">Física</strong>, graduado em <strong class="text-white">Tecnologia em Alimentos</strong> (IFSP) e pós-graduado em <strong class="text-white">Ensino de Física e Química</strong>. Minha trajetória reúne investigação científica, rigor analítico e a vivência prática de laboratório aplicada ao cotidiano escolar.
+                            </p>
+
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Atuo no Ensino Médio lecionando Física e Matemática para turmas de <strong class="text-gold-300">1º, 2º e 3º ano</strong>, orientando equipes em olimpíadas como <strong class="text-white">OBA, MOBFOG e SP.ACE</strong>, desenvolvendo foguetes educativos e construindo pontes entre a teoria e o que o estudante observa e testa.
+                            </p>
+
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Este portal reúne quizzes comentados, materiais por série, indicações de leitura e registros de projetos para apoiar estudantes que buscam compreender a ciência de forma ativa e consistente.
+                            </p>
+
+                            <!-- 3 Cartões-Resumo -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                                <div class="p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/25">
+                                    <p class="font-mono text-[10px] uppercase tracking-wider text-gold-400">Formação</p>
+                                    <p class="text-xs font-semibold text-white mt-1">Física, Tec. em Alimentos (IFSP) &amp; Ensino</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/25">
+                                    <p class="font-mono text-[10px] uppercase tracking-wider text-gold-400">Docência</p>
+                                    <p class="text-xs font-semibold text-white mt-1">Ensino Médio (1º, 2º e 3º Ano) &amp; STEM</p>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/25">
+                                    <p class="font-mono text-[10px] uppercase tracking-wider text-gold-400">Olimpíadas</p>
+                                    <p class="text-xs font-semibold text-white mt-1">Foguetes, OBA, MOBFOG &amp; SP.ACE</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- =====================================================================
@@ -616,6 +764,23 @@
 
     <script>
         /* ===================================================================
+           MENU LATERAL ESQUERDO
+        =================================================================== */
+        function openSideMenu() {
+            const drawer = document.getElementById('side-menu');
+            const backdrop = document.getElementById('menu-backdrop');
+            backdrop.classList.remove('hidden');
+            drawer.classList.remove('-translate-x-full');
+        }
+
+        function closeSideMenu() {
+            const drawer = document.getElementById('side-menu');
+            const backdrop = document.getElementById('menu-backdrop');
+            drawer.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
+        }
+
+        /* ===================================================================
            BANCO DE QUIZZES (6 TÓPICOS + EMBARALHAMENTO + EXPLICAÇÃO FÍSICA)
         =================================================================== */
         const QUIZZES = {
@@ -654,7 +819,7 @@
                             'Eliminar a resistência do ar na ogiva'
                         ],
                         correct: 0,
-                        explain: 'Com o centro de pressão atrás do centro de massa, pequenas desvios angulares geram torque restaurador que alinha o foguete ao fluxo do ar.'
+                        explain: 'Com o centro de pressão atrás do centro de massa, pequenos desvios angulares geram torque restaurador que alinha o foguete ao fluxo do ar.'
                     }
                 ]
             },
